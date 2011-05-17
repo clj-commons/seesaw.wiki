@@ -1,4 +1,3 @@
-
 <table>
   <tr><td>Input</td><td>Result</td></tr>
   <tr><td>java.awt.Component</td><td>return argument unchanged</td></tr>
@@ -56,3 +55,18 @@ Note that these properties can also be used with the `(config!)` function which 
     (config! (select root [:#my-widget]) :enabled? false :text "I'm disabled.")
 
 `(config!)` can be applied to a single widget, or list of widgets, or things that can be turned into widgets.
+
+### Scrolling
+
+Use the `(scrollable)` function to make a widget scrollable:
+
+    (scrollable (text :multi-line? true))
+
+### Splitters
+
+Use the `(top-bottom-split)` or `(left-right-split)` functions to make a splitter each takes two widget args:
+
+    (top-bottom-split "Top" "Bottom")
+    (left-right-split "Top" "Bottom")
+
+Seesaw has some basic support for Java2D drawing, using the `(canvas)` function to create a paintable panel. See `src/seesaw/graphics.clj` and `src/seesaw/examples/canvas.clj`.
