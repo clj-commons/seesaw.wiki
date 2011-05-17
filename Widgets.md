@@ -1,0 +1,58 @@
+
+<table>
+  <tr><td>Input</td><td>Result</td></tr>
+  <tr><td>java.awt.Component</td><td>return argument unchanged</td></tr>
+  <tr><td>java.awt.Dimension</td><td>return Box/createRigidArea</td></tr>
+  <tr><td>java.swing.Action</td><td>return a button using the action</td></tr>
+  <tr><td>java.util.EventObject (for example in an event handler)</td><td>return the event source</td></tr>
+  <tr><td>:fill-h</td><td>Box/createHorizontalGlue</td></tr>
+  <tr><td>:fill-v</td><td>Box/createVerticalGlue</td></tr>
+  <tr><td>[:fill-h n], e.g. <code>[:fill-h 99]<code></td><td>Box/createHorizontalStrut with width n</td></tr>
+  <tr><td>[:fill-v n]</td><td>Box/createVerticalStrut with height n</td></tr>
+  <tr><td>[width :by height]</td><td>create rigid area with given dimensions</td></tr>
+  <tr><td>A URL</td><td>a label with the image located at the url</td></tr>
+  <tr><td>A non-url string</td><td>a label with the given text</td></tr>
+</table>
+
+
+Most of Seesaw's container functions (`flow-panel`, `grid-panel`, etc) take an `:items` property which is a list of these widget-able values. For example:
+
+    (let [choose (fn [e] (alert "I should open a file chooser"))]
+      (flow-panel
+        :items ["File"                                 [:fill-h 5] 
+                (text (System/getProperty "user.dir")) [:fill-h 5] 
+                (action :handler choose :name "...")]))
+
+creates a panel with a "File" label, a text entry field initialized to the current working directory and a button that doesn't do much. Each component is separated by 5 pixel padding.
+
+New coercions can be added by extending the `ToWidget` protocol. See the `to-widget` example.
+
+### Default Properties
+All of Seesaw's widget creation functions (`label`, `text`, `horizontal-panel`, etc) support a base set of properties:
+
+<table>
+  <tr><td>Property</td><td>Description</td></tr>
+  <tr><td><code>:id</code></td><td>A unique id for the widget for use with `(select)` (see below).</td></tr>
+  <tr><td><code>:opaque</code></td><td>(boolean) Set whether the background of the widget is opaque.</td></tr>
+  <tr><td><code>:background</code></td><td>Background color by coercing into a Color (see below)</td></tr>
+  <tr><td><code>:foreground</code></td><td>Foreground color by coercing into a Color (see below)</td></tr>
+  <tr><td><code>:border</code></td><td>Set the border of the widget by coercing into a Border. See below.</td></tr>
+  <tr><td><code>:font</code></td><td>Set the font of the widget by coercing into a Font. See below.</td></tr>
+  <tr><td><code>:enabled?</code></td><td>Whether the widget is enabled or not.</td></tr>
+  <tr><td><code>:minimum-size</code></td><td>Minimum size of component, set with a `java.awt.Dimension` or a vector of the form `[width :by height]`, for example `[50 :by 50]`. Note that in Swing, some containers don't honor minimum size.</td></tr>
+  <tr><td><code>:maximum-size</code></td><td>Same as `:minimum-size`, but maximum. Note that in Swing, some containers don't honor maximum size.</td></tr>
+  <tr><td><code>:preferred-size</code></td><td>Same as `:minimum-size`, but preferred size.</td></tr>
+  <tr><td><code>:size</code></td><td>Set `:minimum-size`, `:maximum-size`, and `:preferred-size` all at once.</td></tr>
+  <tr><td><code>:location</code></td><td>Set the location of the widget with a `[x y]` vector or a `java.awt.Point`. _Note this is only useful when there is no layout on the container._</td></tr>
+  <tr><td><code>:bounds</code></td><td>Set the bounds (location and size) of the widget with a `[x y width height]` vector or a `java.awt.Rectangle`. _Note this is only useful when there is no layout on the container._</td></tr>
+  <tr><td><code>:listen</code></td><td>List of event listeners with same format as args to `(listen)` function (see below).</td></tr>
+  <tr><td><code>:popup</code></td><td>A JPopupMenu or function that generates the items of a popup menu to display. In this case, Seesaw ensures that the popup is shown on the correct mouse event for the platform. See `src/seesaw/examples/popup.clj`</td></tr>
+</table>
+
+... and many more. See code and tests for details. 
+
+Note that these properties can also be used with the `(config!)` function which applies them to an existing widget or widgets:
+
+    (config! (select root [:#my-widget]) :enabled? false :text "I'm disabled.")
+
+`(config!)` can be applied to a single widget, or list of widgets, or things that can be turned into widgets.
