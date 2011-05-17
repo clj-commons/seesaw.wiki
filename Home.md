@@ -14,6 +14,26 @@
 * [[Tables]]
 * [[Graphics]]
 
+## Usage
+See tests and src/seesaw/examples. Seriously, there are a lot of tests and they're pretty descriptive of how things work.
+
+Let's create a `JFrame`:
+
+    (frame :title "Hello" :content "Hi there")
+
+This will create a `JFrame` with title "Hello" and a single label "Hi there". The `:content` property expects something that can be turned into a widget and uses it as the content pane of the frame. Any place where a widget is expected, one will be created depending on the argument (see Widget Coercion below) ...
+
+There are several examples at the moment. They're all in the `src/seesaw/examples` and can be run with `lein` like this:
+
+    $ lein deps
+    $ lein run -m seesaw.examples.<name-of-example>
+
+To run the tests:
+
+    $ java -cp "src:test:classes:lib/*:lib/dev/*" lazytest.watch src test 
+
+    Hopefully you see a nice wall of green.
+
 ### Native Look and Feel
 Call the `(native!)` function early in your program (like before any other Swing or Seesaw function is called) to get a more "native" behavior. This includes correct menu bar placement in OSX, etc.
 
