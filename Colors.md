@@ -1,0 +1,16 @@
+Colors can be specified in the following ways (using the `:foreground` property as an example):
+
+    :foreground java.awt.Color/BLACK      (a raw color object)
+    :foreground (color 255 255 224)       (RGB bytes)
+    :foreground (color 255 255 224 128)   (RGBA bytes)
+    :foreground "#FFEEDD"                 (hex color string)
+    :foreground (color "#FFEEDD" 128)     (hex color string + alpha)
+
+Here's a label with blue text and a red background:
+
+    (label :text "Hideous"
+           :opaque true
+           :foreground (color 0 0 255)
+           :background "#FF0000")
+
+Of course, a raw `Color` object can also be used.
