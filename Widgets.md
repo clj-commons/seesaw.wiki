@@ -1,3 +1,15 @@
+Seesaw has a bunch of functions for constructing "widgets". Widgets are user interface components that are displayed on the screen. They're called widgets for no good reason other than the name is shorter than "component" and it might help people forget that Swing lives under Seesaw :)
+
+That said, a Seesaw widget is just a Swing component with some additional metadata attached to make things like [Selectors] work and to generally make them more pleasant to work with. In fact, most Seesaw functions that take a "widget" as an argument can take any old Swing component as well. 
+
+Seesaw includes a protocol (`ToWidget`) for converting arbitrary objects to widgets. This is usually invoked on the values of the `:items` and other "member" options for containers. It allows for a hopefully more natural UI construction process. For example, to make a label (`(label)` in Seesaw, or just `JLabel` in Swing), just pass a String:
+
+    (vertical-panel :items ["This" "is" "a" "vertical" "stack" "JLabels"])
+
+The following table outlines the widget coercions that are provided in Seesaw out of the box. If you feel like it, you can provide coercions for your own types. See the [to-widget] (https://github.com/daveray/seesaw/blob/master/src/seesaw/examples/to_widget.clj) example for details.
+
+Without further ado, here are the coercions:
+
 <table>
   <tr><td>Input</td><td>Result</td></tr>
   <tr><td>java.awt.Component</td><td>return argument unchanged</td></tr>
@@ -12,7 +24,6 @@
   <tr><td>A URL</td><td>a label with the image located at the url</td></tr>
   <tr><td>A non-url string</td><td>a label with the given text</td></tr>
 </table>
-
 
 Most of Seesaw's container functions (`flow-panel`, `grid-panel`, etc) take an `:items` property which is a list of these widget-able values. For example:
 
