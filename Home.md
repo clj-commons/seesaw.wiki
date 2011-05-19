@@ -21,21 +21,20 @@ To run the tests:
 ## Topics
 Here are topics covering most areas of Seesaw usage:
 
-* [[Project Setup]]
-* [[Frames]]
-* [[Widgets]]
-* [[Containers]]
-* [[Selectors]]
-* [[Actions]]
-* [[Handling Events]]
-* [[Handling Selection]]
-* [[Dialogs]]
-* [[Menus]]
-* [[Colors]]
-* [[Fonts]]
-* [[Borders]]
-* [[Tables]]
-* [[Graphics]]
+* [[Project Setup]] - how to setup a project using Seesaw
+* [[Frames]] - How to create top-level frames/windows to contain your app.
+* [[Widgets]] - How to create widgets to populate your frames
+* [[Containers]] - All about container widgets, i.e. UI elements that simply contain other widgets like buttons, labels, etc.
+* [[Selectors]] - Using selectors to find widgets in your app
+* [[Actions]] - Defining "actions" that can be reused throughout your app in menus, buttons, etc.
+* [[Handling Events]] - Handling widget events
+* [[Handling Selection]] - Handling the current selection in a widget
+* [[Dialogs]] - Tell the user stuff. Ask the user stuff.
+* [[Menus]] - Menu bars, context menus, etc
+* [[Colors]], [[Fonts]] - Specifying colors and fonts
+* [[Borders]] - Put borders on widgets
+* [[Tables]] - Working with tables
+* [[Graphics]] - Drawing stuff on the screen
 
 ## Native Look and Feel
 Call the `(native!)` function early in your program (like before any other Swing or Seesaw function is called) to get a more "native" behavior. This includes correct menu bar placement in OSX, etc.
