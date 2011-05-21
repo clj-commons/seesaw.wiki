@@ -1,4 +1,5 @@
 I'm kind of dumb, so for my sanity, here's how I do a release:
+
     # Start release
     git flow release start 1.0.2
     
