@@ -1,4 +1,4 @@
-I'm kind of dumb, so for my sanity, here's how I do a release:
+I'm kind of dumb, so for my sanity, here's how I do a release. See also https://github.com/nvie/gitflow
 
     # Start release
     git flow release start 1.0.2
