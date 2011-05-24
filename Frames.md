@@ -2,7 +2,7 @@ A typical Swing app will stick everything inside an instance of [JFrame] (http:/
 
     (frame :title "An example", :on-close :exit, :content "Some Content")
 
-`(frame)` takes an number of options (see the code and tests), but two very important options are `:on-close` and `:content`.
+`(frame)` takes a number of options (see the code and tests), but two very important options are `:on-close` and `:content`.
 
 `:on-close` sets the default behavior when the frame is closed by the user. Valid values are `:exit`, `:hide`, `:dispose`, and `:nothing`. Note that `:exit` will cause the entire JVM to exit when the frame is closed, which may be reasonable for a standalone app, but probably isn't for use in the REPL. The default value is `:hide`.
 
