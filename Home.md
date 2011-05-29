@@ -14,9 +14,23 @@ There are several examples at the moment. They're all in the `src/seesaw/example
 
 To run the tests:
 
-    $ java -cp "src:test:classes:lib/*:lib/dev/*" lazytest.watch src test 
+    $ ./autotest.sh
 
-    Hopefully you see a nice wall of green.
+Hopefully you see a nice wall of green. This runs laytest in "watch" mode. The tests will be re-run every time you modify a file. Basically all my development is like this:
+
+* Start the autotester and make sure everything's green
+* Write the test and watch for red or an exception
+* Write the code to make the test turn green again.
+* Refactor/cleanup, etc.
+
+One nice thing is that if you have an example (like in `src/seesaw/examples`) if you call the main function there, lazytest will basically run the example over and over again. So you get a workflow like:
+
+* Write some of the example
+* Save
+* The window or whatever pops up automatically
+* Play with it, close it, and write some more
+
+Of course, the examples should be tested, but they aren't :)
 
 ## Topics
 Here are topics covering most areas of Seesaw usage:
