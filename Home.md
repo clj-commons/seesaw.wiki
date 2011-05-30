@@ -51,6 +51,7 @@ Here are topics covering most areas of Seesaw usage:
 * [[Borders]] - Put borders on widgets
 * [[Tables]] - Working with tables
 * [[Graphics]] - Drawing stuff on the screen
+* [[Applets]] - How to jam Seesaw in an applet
 
 ## Native Look and Feel
 Call the `(native!)` function early in your program (like before any other Swing or Seesaw function is called) to get a more "native" behavior. This includes correct menu bar placement in OSX, etc.
