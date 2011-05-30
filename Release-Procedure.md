@@ -7,7 +7,7 @@ I'm kind of dumb, so for my sanity, here's how I do a release. See also https://
     gvim project.clj  
     
     # Run tests, commit and close release branch
-    java -cp "src:test:classes:lib/*:lib/dev/*" lazytest.watch src test
+    ./autotest.sh
     git add .
     git commit -m "Bumped version"
     git flow release finish 1.0.2
