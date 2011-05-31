@@ -81,3 +81,15 @@ Use the `(top-bottom-split)` or `(left-right-split)` functions to make a splitte
     (left-right-split "Top" "Bottom")
 
 Seesaw has some basic support for Java2D drawing, using the `(canvas)` function to create a paintable panel. See `src/seesaw/graphics.clj` and `src/seesaw/examples/canvas.clj`.
+
+# Integrating Custom Widgets
+_Note that though sub-classing is very common in Swing tutorials, it's actually often not as necessary as you'd think._
+
+If you're using custom widgets, either sub-classes of your own, or from another toolkit like [SwingX](http://java.net/projects/swingx/), you can still take advantage of Seesaw, even for constructing the widgets. The `(seesaw.core/with-widget)' macro let's you use a custom sub-class with an existing Seesaw widget construction function. For example:
+
+    (with-widget org.jdesktop.swingx.JXList
+        (listbox :id :my-jxlist ... other listbox options ...))
+
+This will return `JXList` rather than just `JList`. If the given class isn't a sub-class of whatever the construction function creates, `IllegalArgumentException` is thrown.
+
+See the docs for the `(seesaw.core/with-widget)` macro for more info.
