@@ -39,7 +39,7 @@ Here are topics covering most areas of Seesaw usage:
 
 * [[Project Setup]] - how to setup a project using Seesaw
 * [[Frames]] - How to create top-level frames/windows to contain your app.
-* [[Widgets]] - How to create widgets to populate your frames
+* [[Widgets]] - How to create widgets to populate your frames. Also how to integrate custom widget you create or get from 3d parties.
 * [[Containers]] - All about container widgets, i.e. UI elements that simply contain other widgets like buttons, labels, etc.
 * [[Selectors]] - Using selectors to find widgets in your app
 * [[Actions]] - Defining "actions" that can be reused throughout your app in menus, buttons, etc.
