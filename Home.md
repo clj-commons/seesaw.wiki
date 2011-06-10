@@ -1,5 +1,7 @@
 I've set up a Google Group for Seesaw discussion and questions: [[https://groups.google.com/group/seesaw-clj]]
 
+Also see the API docs here: [[http://daveray.github.com/seesaw/]]
+
 ## Usage
 See [tests](https://github.com/daveray/seesaw/tree/master/test/seesaw/test) and [src/seesaw/examples](https://github.com/daveray/seesaw/tree/master/src/seesaw/examples). Seriously, there are a lot of tests and they're pretty descriptive of how things work.
 
