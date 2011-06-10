@@ -1,10 +1,10 @@
 Seesaw has a bunch of functions for constructing "widgets". Widgets are user interface components that are displayed on the screen. They're called widgets for no good reason other than the name is shorter than "component" and it might help people forget that Swing lives under Seesaw :)
 
-That said, a Seesaw widget is just a Swing component with some additional metadata attached to make things like [Selectors] work and to generally make them more pleasant to work with. In fact, most Seesaw functions that take a "widget" as an argument can take any old Swing component as well. 
+That said, a Seesaw widget is just a Swing component with some additional metadata attached to make things like [[Selectors]] work and to generally make them more pleasant to work with. In fact, most Seesaw functions that take a "widget" as an argument can take any old Swing component as well. 
 
 Seesaw includes a protocol (`ToWidget`) for converting arbitrary objects to widgets. This is usually invoked on the values of the `:items` and other "member" options for containers. It allows for a hopefully more natural UI construction process. For example, to make a label (`(label)` in Seesaw, or just `JLabel` in Swing), just pass a String:
 
-    (vertical-panel :items ["This" "is" "a" "vertical" "stack" "JLabels"])
+    (vertical-panel :items ["This" "is" "a" "vertical" "stack of" "JLabels"])
 
 The following table outlines the widget coercions that are provided in Seesaw out of the box. If you feel like it, you can provide coercions for your own types. See the [to-widget] (https://github.com/daveray/seesaw/blob/master/src/seesaw/examples/to_widget.clj) example for details.
 
@@ -43,7 +43,9 @@ All of Seesaw's widget creation functions (`label`, `text`, `horizontal-panel`, 
 <table>
   <tr><td>Property</td><td>Description</td></tr>
   <tr><td><code>:id</code></td><td>A unique id for the widget for use with `(select)` (see below).</td></tr>
-  <tr><td><code>:opaque</code></td><td>(boolean) Set whether the background of the widget is opaque.</td></tr>
+  <tr><td><code>:class</code></td><td>A logical class (or set of classes) for the widget for use with `(select)` (see below). Equivalent to the `class` attribute in html.</td></tr>
+  <tr><td><code>:opaque?</code></td><td>(boolean) Set whether the background of the widget is opaque.</td></tr>
+  <tr><td><code>:focusable?</code></td><td>(boolean) Set whether the widget can receive keyboard focus.</td></tr>
   <tr><td><code>:background</code></td><td>Background color by coercing into a Color (see below)</td></tr>
   <tr><td><code>:foreground</code></td><td>Foreground color by coercing into a Color (see below)</td></tr>
   <tr><td><code>:border</code></td><td>Set the border of the widget by coercing into a Border. See below.</td></tr>
@@ -61,7 +63,7 @@ All of Seesaw's widget creation functions (`label`, `text`, `horizontal-panel`, 
 
 ... and many more. See code and tests for details. 
 
-Note that these properties can also be used with the `(config!)` function which applies them to an existing widget or widgets:
+Note that these properties can also generally be manipulated with the `(config!)` function which applies them to an existing widget or widgets:
 
     (config! (select root [:#my-widget]) :enabled? false :text "I'm disabled.")
 
