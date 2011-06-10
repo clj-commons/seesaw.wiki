@@ -1,4 +1,4 @@
-I hope to one day support general CSS-style selectors for finding and styling widgets in an app. The `(select)` function supports locating a widget by `:id` as set at creation time:
+Seesaw supports general CSS-style selectors for finding and styling widgets in an app. The `(seesaw.core/select)` function supports locating a widget by `:id` as set at creation time:
 
     (button :id :the-button :text "Push me")
 
@@ -9,10 +9,16 @@ I hope to one day support general CSS-style selectors for finding and styling wi
 
 Note that the first argument to `(select)` is always the root of the widget hierarchy to search from and the second argument is always a vector containing the selector. I wish the root wasn't necessary, but not requiring it makes it very difficult to support multiple instances of the same frame in one app. Suggestions welcome.
 
+If `(select)` is given a simple id selector, like `[:#my-id]` it will always return a single widget for convenience. Otherwise, the return value is always a lazy sequence of widgets.
+
 The "all" selector is also supported which will match everything in a sub-tree including the root. For example to disable an entire sub-tree:
 
     (config! (select my-panel [:*]) :enabled? false)
 
-At the moment, I'm planning on following the selector conventions established by [Enlive] (https://github.com/cgrand/enlive). See also, the apparently defunct [Java CSS] (http://weblogs.java.net/blog/2008/07/17/introducing-java-css) project to get an idea where this may lead.
+Selectors follow the conventions established by [Enlive] (https://github.com/cgrand/enlive) with the following modifications:
 
-_Of all the areas of Seesaw, I think this is the least stable. You may be best off just binding widgets to variables and passing them around._
+* A "tag" selector, e.g. `[:JLabel]` matches the literal Java class name of the widget type.
+* A full Java class can be matched with a selector like `[:<javax.swing.JLabel>]`. This will also match sub-classes of JLabel.
+* An exact Java class can be matched by including an exclamation mark in a Java class selector: `[:<javax.swing.JLabel!>]`. 
+
+See also [A Brief Note on Seesaw Selectors](http://blog.darevay.com/2011/06/a-brief-note-on-seesaw-selectors/) and the documentation for `(seesaw.core/select)`.
