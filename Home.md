@@ -5,9 +5,9 @@ See [tests](https://github.com/daveray/seesaw/tree/master/test/seesaw/test) and 
 
 Let's create a `JFrame`:
 
-    (frame :title "Hello" :content "Hi there")
+    (show! (frame :title "Hello" :content "Hi there"))
 
-This will create a `JFrame` with title "Hello" and a single label "Hi there". The `:content` property expects something that can be turned into a widget and uses it as the content pane of the frame. Any place where a widget is expected, one will be created depending on the argument (see [[Widgets]]) ...
+This will create a `JFrame` with title "Hello" and a single label "Hi there". The `:content` property expects something that can be turned into a widget and uses it as the content pane of the frame. Any place where a widget is expected, one will be created depending on the argument (see [[Widgets]]). Note that by default a new frame is invisible. The `show!` function makes it visible. Same goes for dialogs.
 
 There are several examples at the moment. They're all in the `src/seesaw/examples` and can be run with `lein` like this:
 
@@ -18,7 +18,7 @@ To run the tests:
 
     $ ./autotest.sh
 
-Hopefully you see a nice wall of green. This runs laytest in "watch" mode. The tests will be re-run every time you modify a file. Basically all my development is like this:
+Hopefully you see a nice wall of green. This runs lazytest in "watch" mode. The tests will be re-run every time you modify a file. Basically all my development is like this:
 
 * Start the autotester and make sure everything's green
 * Write the test and watch for red or an exception
@@ -50,7 +50,7 @@ Here are topics covering most areas of Seesaw usage:
 * [[Colors]], [[Fonts]] - Specifying colors and fonts
 * [[Borders]] - Put borders on widgets
 * [[Tables]] - Working with tables
-* [[Graphics]] - Drawing stuff on the screen
+* [[Graphics]] - Drawing stuff on the screen and making custom widgets
 * [[Applets]] - How to jam Seesaw in an applet
 
 ## Native Look and Feel
@@ -64,4 +64,4 @@ A typical use for `(invoke-later)` is to get things going in an app:
 
     (defn -main [& args]
       (invoke-later
-        (frame :title "Hello" :content (button :text "Push me"))))
+        (show! (frame :title "Hello" :content (button :text "Push me")))))
