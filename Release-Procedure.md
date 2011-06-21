@@ -28,3 +28,10 @@ I'm kind of dumb, so for my sanity, here's how I do a release. See also https://
     git push
     git push --tags
     
+    # Update docs
+    cd autodoc
+    lein autodoc
+    git add -A
+    git commit -m "Doc update"
+    git push origin gh-pages
+
