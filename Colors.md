@@ -3,8 +3,10 @@ Colors can be specified in the following ways (using the `:foreground` property 
     :foreground java.awt.Color/BLACK      (a raw color object)
     :foreground (color 255 255 224)       (RGB bytes)
     :foreground (color 255 255 224 128)   (RGBA bytes)
-    :foreground "#FFEEDD"                 (hex color string)
-    :foreground (color "#FFEEDD" 128)     (hex color string + alpha)
+    :foreground "#FFEEDD"                 (hex color string or keyword)
+    :foreground "#FED"                    ("short" CSS-style hex color string or keyword)
+    :foreground "aliceblue"               (CSS-style named color string or keyword)
+    :foreground (color "#FFEEDD" 128)     (hex color string (or name) + alpha)
 
 Here's a label with blue text and a red background:
 
