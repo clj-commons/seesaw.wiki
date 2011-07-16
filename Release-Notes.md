@@ -10,6 +10,7 @@ Lots of outside help on this one:
 * Added :selection-mode support for `(seesaw.chooser/choose-file)`. Conributed by [frericksm] (https://github.com/frericksm)
 * Support for [JGoodies forms] (http://www.jgoodies.com/freeware/forms/), `(seesaw.forms)`. Contributed by [Meikel Brandmeyer] (http://kotka.de/)
 * Support for CSS color names and 3-digit hex colors 
+* Row keys not present in a table's column spec are still remembered and returned by `(seesaw.table/value-at)`. This provides an easy mechanism for associating hidden data with rows.
 
 Breaking changes:
 
