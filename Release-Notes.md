@@ -1,4 +1,4 @@
-## 1.0.8 (July ??, 2011)
+## 1.0.8 (July 16, 2011)
 
 Lots of outside help on this one:
 
