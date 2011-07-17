@@ -1,3 +1,10 @@
+## 1.0.9 (July 16, 2011)
+
+Well, that's embarrassing:
+
+* Fixed pretty major bug in `(progress-bar :value)` and a couple broken examples.
+* Another bind example
+
 ## 1.0.8 (July 16, 2011)
 
 Lots of outside help on this one:
