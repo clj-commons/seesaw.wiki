@@ -5,7 +5,6 @@ Lots of outside help on this one:
 * Support for JTextPane `(seesaw.core/styled-text)`. Contributed by [Odyssomay] (https://github.com/odyssomay)
 * Support for CardLayout `(seesaw.core/card-panel)`. Contributed by [Odyssomay] (https://github.com/odyssomay)
 * Widget data flow binding. See [here] (http://blog.darevay.com/2011/07/seesaw-widget-binding/)
-* Notional asynchronous workflow implementation, `seesaw.async`. Tons of great work and wisdom from [Meikel Brandmeyer] (http://kotka.de/)
 * Started working on removing all the reflection
 * Added :selection-mode support for `(seesaw.chooser/choose-file)`. Conributed by [frericksm] (https://github.com/frericksm)
 * Support for [JGoodies forms] (http://www.jgoodies.com/freeware/forms/), `(seesaw.forms)`. Contributed by [Meikel Brandmeyer] (http://kotka.de/)
@@ -18,8 +17,8 @@ Breaking changes:
 
 ## 1.0.7 (June 20, 2011)
 
-* Much improved API (paintable) for custom painting on widgets
-* Cursor support, e.g. (flow-panel :cursor :hand) to use the "hand" cursor on a panel.
+* Much improved API `(paintable)` for custom painting on widgets
+* Cursor support, e.g. `(flow-panel :cursor :hand)` to use the "hand" cursor on a panel.
 * Breaking change: Mig support is now in its own namespace, not in core. So you'll have to use/require seesaw.mig from now on.
-* Proportional :divider-location now works on split panels, use a double or ratio.
+* Proportional `:divider-location` now works on split panels, use a double or ratio.
 * Other cleanup and tests.
