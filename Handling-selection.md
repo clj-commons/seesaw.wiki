@@ -21,3 +21,6 @@ The `(selection!)` function will set the current selection:
       (selection! my-list "bob"))
 
 Pass `nil` to clear the selection. Like with `(selection)`, use the `multi?` option to interpret the new selection value as a list of values to select.
+
+## Text Selection
+The selection of text widgets is also handled by the `(selection)` and `(selection!)` functions. As above, if the selection is empty, `nil` is returned. Otherwise, a vector with the start and end positions of the selection range will be returned.
