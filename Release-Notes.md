@@ -1,3 +1,14 @@
+## 1.0.10 (July 21, 2011)
+
+* Fix for issue 49, crash when removing last row from table
+* text selection support
+* CaretListener support
+* :divider-size, :resize-weight, and :one-touch-expandable? for splitter 
+* Support for corners, row headers and column headers and scrollables
+* :selection-mode support of lists and trees
+* TreeExpansionListener and TreeWillExpandListener support
+* Eliminated almost all reflection
+
 ## 1.0.9 (July 16, 2011)
 
 Well, that's embarrassing:
