@@ -92,6 +92,8 @@ Use the `(scrollable)` function to make a widget scrollable:
 
     (scrollable (text :multi-line? true))
 
+Note that this returns a `JScrollPane` object, not the widget passed in.
+
 ### Splitters
 
 Use the `(top-bottom-split)` or `(left-right-split)` functions to make a splitter each takes two widget args:
