@@ -2,20 +2,20 @@ Seesaw has a bunch of functions for constructing "widgets". Widgets are user int
 
 That said, a Seesaw widget is just a Swing component with some additional metadata attached to make things like [[Selectors]] work and to generally make them more pleasant to work with. In fact, most Seesaw functions that take a "widget" as an argument can take any old Swing component as well. 
 
-Seesaw includes a protocol (`ToWidget`) for converting arbitrary objects to widgets. This is usually invoked on the values of the `:items` and other "member" options for containers. It allows for a hopefully more natural UI construction process. For example, to make a label (`(label)` in Seesaw, or just `JLabel` in Swing), just pass a String:
+Seesaw includes a protocol (`MakeWidget`) for constructing widgets from arbitrary objects. This is usually invoked on the values of the `:items` and other "member" options for containers. It allows for a hopefully more natural UI construction process. For example, to make a label (`(label)` in Seesaw, or just `JLabel` in Swing), just pass a String:
 
     (vertical-panel :items ["This" "is" "a" "vertical" "stack of" "JLabels"])
 
-The following table outlines the widget coercions that are provided in Seesaw out of the box. If you feel like it, you can provide coercions for your own types. See the [to-widget] (https://github.com/daveray/seesaw/blob/master/src/seesaw/examples/to_widget.clj) example for details.
+The following table outlines the widget coercions that are provided in Seesaw out of the box. If you feel like it, you can provide coercions for your own types. See the [make-widget] (https://github.com/daveray/seesaw/blob/master/src/seesaw/examples/make_widget.clj) example for details. See `(seesaw.core/make-widget)`.
 
 Without further ado, here are the coercions:
 
 <table>
   <tr><td>Input</td><td>Result</td></tr>
   <tr><td>java.awt.Component</td><td>return argument unchanged</td></tr>
+  <tr><td>java.util.EventObject (for example in an event handler)</td><td>return the event source</td></tr>
   <tr><td>java.awt.Dimension</td><td>return Box/createRigidArea</td></tr>
   <tr><td>java.swing.Action</td><td>return a button using the action</td></tr>
-  <tr><td>java.util.EventObject (for example in an event handler)</td><td>return the event source</td></tr>
   <tr><td>:fill-h</td><td>Box/createHorizontalGlue</td></tr>
   <tr><td>:fill-v</td><td>Box/createVerticalGlue</td></tr>
   <tr><td>[:fill-h n], e.g. <code>[:fill-h 99]<code></td><td>Box/createHorizontalStrut with width n</td></tr>
@@ -35,7 +35,18 @@ Most of Seesaw's container functions (`flow-panel`, `grid-panel`, etc) take an `
 
 creates a panel with a "File" label, a text entry field initialized to the current working directory and a button that doesn't do much. Each component is separated by 5 pixel padding.
 
-New coercions can be added by extending the `ToWidget` protocol. See the `to-widget` example.
+New coercions can be added by extending the `MakeWidget` protocol. See the `make-widget` example.
+
+Additionally, there is a protocol, `(ToWidget)`, which performs conversion of objects to existing widgets, i.e. no new widgets are constructed. This is used in most cases where you have something that indirectly refers to a widget (like an event object) and you'd like to pass it to widget manipulation functions as if it were the widget itself. Out of the box, the following conversions are provided:
+
+<table>
+  <tr><td>Input</td><td>Result</td></tr>
+  <tr><td>nil</td><td>nil</td>
+  <tr><td>java.awt.Component</td><td>return argument unchanged</td></tr>
+  <tr><td>java.util.EventObject (for example in an event handler)</td><td>return the event source</td></tr>
+</table>
+
+New conversions can be added by extending the `ToWidget` protocol. Note that for most functions, e.g. `(seesaw.core/config!)`, `(to-widget)` is called automatically so there's no need to call it yourself.
 
 ### Default Properties
 All of Seesaw's widget creation functions (`label`, `text`, `horizontal-panel`, etc) support a base set of properties:
