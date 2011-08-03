@@ -1,4 +1,4 @@
-## 1.1.0 (??)
+## 1.1.0 (not yet)
 
 * Implemented `(config)` function which is dual of `(config!)`, i.e. it can read options from widgets. For example, `(config my-panel :items)` will return a sequence of the items in the given panel.
 * Selection support, `(selection)`, `(selection!)` and `(listen :selection)`, for text widgets.
