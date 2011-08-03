@@ -1,3 +1,18 @@
+## 1.1.0 (??)
+
+* Implemented `(config)` function which is dual of `(config!)`, i.e. it can read options from widgets. For example, `(config my-panel :items)` will return a sequence of the items in the given panel.
+* Selection support, `(selection)`, `(selection!)` and `(listen :selection)`, for text widgets.
+* Support for programmatic scrolling, e.g. `(scroll! table :to :end)`. See `seesaw.examples.scroll`.
+* Passing a "slurpable" value (URL, File, Reader, etc) to the `:text` option of any widget will now slurp that value into the text value. So, you can point text areas at files or URLs or whatever to populate them.
+* Minor graphics improvements
+* A paint app example
+
+Breaking Changes:
+
+* The `ToWidget` protocol was broken into two pieces, `ToWidget` and `MakeWidget`. This should only affect users that implemented `ToWidget`.
+* Originally any non-string values passed to the `:text` option were automatically passed through `(str)`. This is no longer the case. If you want a non-string value in a label or whatever, convert it manually.
+* `(id-of)` now *always* returns a keyword regardless of whether a string or keyword was given as the `:id` option on widget construction. This makes for more readable, consistent code.
+
 ## 1.0.10 (July 21, 2011)
 
 * Fix for issue 49, crash when removing last row from table
