@@ -78,13 +78,21 @@ All of Seesaw's widget creation functions (`label`, `text`, `horizontal-panel`, 
   <tr><td><code>:popup</code></td><td>A JPopupMenu or function that generates the items of a popup menu to display. In this case, Seesaw ensures that the popup is shown on the correct mouse event for the platform. See `src/seesaw/examples/popup.clj`</td></tr>
 </table>
 
-... and many more. See code and tests for details. 
+... *and many more. See docstrings, code and tests for details.*
 
-Note that these properties can also generally be manipulated with the `(config!)` function which applies them to an existing widget or widgets:
+Note that these properties can also generally be manipulated with the `(seesaw.core/config!)` function which applies them to an existing widget or widgets:
 
     (config! (select root [:#my-widget]) :enabled? false :text "I'm disabled.")
 
 `(config!)` can be applied to a single widget, or list of widgets, or things that can be turned into widgets.
+ The current value of a property can be retrieved with `(seesaw.core/config)`:
+
+    (config (select root [:#my-widget]) :enabled?)
+    => false
+
+Note that implementation for all properties is incomplete. If you ask for a property that hasn't been implemented yet, you'll get an exception about "no getter defined for property X". File an issue and it will be fixed shortly.
+
+Also, `(config)` usually returns the low-level java value for a property. For example, although you can set `:foreground` with a string color name, when you retrieve it, you'll get a `java.awt.Color` object back.
 
 ### Scrolling
 
@@ -93,6 +101,8 @@ Use the `(scrollable)` function to make a widget scrollable:
     (scrollable (text :multi-line? true))
 
 Note that this returns a `JScrollPane` object, not the widget passed in.
+
+To programatically scroll a widget which has been wrapped with `(scrollable)` a unified set of scroll functions are provided in the `(seesaw.scroll)` namespace. They cover common cases that are awkward in Swing, e.g. scroll to top, bottom, cell in a table, line in a text area, etc.
 
 ### Splitters
 
