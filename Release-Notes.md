@@ -1,6 +1,6 @@
 ## 1.1.0 (August 3, 2011)
 
-* Implemented `(config)` function which is dual of `(config!)`, i.e. it can read options from widgets. For example, `(config my-panel :items)` will return a sequence of the items in the given panel.
+* Implemented `(config)` function which is dual of `(config!)`, i.e. it can read options from widgets. For example, `(config my-panel :items)` will return a sequence of the items in the given panel. The implementation isn't complete for every option on every widget type, but the biggies are covered. If you hit one that's missing, let me know.
 * Selection support, `(selection)`, `(selection!)` and `(listen :selection)`, for text widgets.
 * Support for programmatic scrolling, e.g. `(scroll! table :to :end)`. See `seesaw.examples.scroll`.
 * Passing a "slurpable" value (URL, File, Reader, etc) to the `:text` option of any widget will now slurp that value into the text value. So, you can point text areas at files or URLs or whatever to populate them.
