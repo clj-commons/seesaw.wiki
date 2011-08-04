@@ -1,11 +1,12 @@
-## 1.1.0 (not yet)
+## 1.1.0 (August 3, 2011)
 
 * Implemented `(config)` function which is dual of `(config!)`, i.e. it can read options from widgets. For example, `(config my-panel :items)` will return a sequence of the items in the given panel.
 * Selection support, `(selection)`, `(selection!)` and `(listen :selection)`, for text widgets.
 * Support for programmatic scrolling, e.g. `(scroll! table :to :end)`. See `seesaw.examples.scroll`.
 * Passing a "slurpable" value (URL, File, Reader, etc) to the `:text` option of any widget will now slurp that value into the text value. So, you can point text areas at files or URLs or whatever to populate them.
 * Minor graphics improvements
-* A paint app example
+* A paint app example, seesaw.examples.scribble
+* Improved arg checking so maybe debugging is a little less painful
 
 Breaking Changes:
 
