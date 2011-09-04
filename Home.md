@@ -59,6 +59,7 @@ Here are topics covering most areas of Seesaw usage:
 * [[Graphics]] - Drawing stuff on the screen and making custom widgets
 * [[Applets]] - How to jam Seesaw in an applet
 * [Binding](http://blog.darevay.com/2011/07/seesaw-widget-binding/) - Creating widget dataflows, for example hooking the value of a checkbox to the enabled state of another widget.
+* [[Resource Bundles and i18n]] - Super-easy internationalization support. But it's also generally useful for uni-language apps!!
 
 ## Native Look and Feel
 Call the `(native!)` function early in your program (like before any other Swing or Seesaw function is called) to get a more "native" behavior. This includes correct menu bar placement in OSX, etc.
