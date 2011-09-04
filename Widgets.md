@@ -55,6 +55,8 @@ Additionally, there is a protocol, `(ToWidget)`, which performs conversion of ob
 New conversions can be added by extending the `ToWidget` protocol.
 
 ### Default Properties
+_See [[Resource bundles and i18n]] for details on localizing properties_
+
 All of Seesaw's widget creation functions (`label`, `text`, `horizontal-panel`, etc) support a base set of properties:
 
 <table>
