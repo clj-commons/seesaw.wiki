@@ -1,3 +1,11 @@
+## 1.2.0 (??)
+
+* Support for resource bundles and i18n. [[Resource bundles and i18n]]. Special thanks to Meikel Brandmeyer.
+* Basic drag-n-drop support.
+* Added `(bind/funnel)` support. Multiplex multiple binding chains together into a vector.
+* Added `(bind/b-swap!)` support. Friendlier use of atoms as in binding chains.
+* `(seesaw.chooser/choose-color)`
+
 ## 1.1.0 (August 3, 2011)
 
 * Implemented `(config)` function which is dual of `(config!)`, i.e. it can read options from widgets. For example, `(config my-panel :items)` will return a sequence of the items in the given panel. The implementation isn't complete for every option on every widget type, but the biggies are covered. If you hit one that's missing, let me know.
