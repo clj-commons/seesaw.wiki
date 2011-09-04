@@ -1,5 +1,7 @@
 Seesaw has built-in support for internationalization (i18n) and generally off-loading an apps text and appearance to a [ResourceBundle](http://download.oracle.com/javase/6/docs/api/java/util/ResourceBundle.html). It relies on Meikel Brandmeyer's [j18n](https://bitbucket.org/kotarak/j18n) library.
 
+[Here's and simple example usage](https://github.com/daveray/seesaw/blob/develop/src/seesaw/examples/j18n.clj) along with [English](https://github.com/daveray/seesaw/blob/develop/src/seesaw/examples/j18n.properties) and [German](https://github.com/daveray/seesaw/blob/develop/src/seesaw/examples/j18n_de.properties) translations.
+
 ## Basics
 The basic idea is to create one or more properties files called resource bundles. A base file used for the default locale, and then any number of locale-specific specializations. The properties files must be on the classpath. Here's an example set of bundles:
 
