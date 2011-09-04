@@ -16,6 +16,8 @@ It's typical in Swing apps to use actions for [[Menus]], buttons, etc rather tha
                     :north (toolbar :items [open-action exit-action])
                     :center "Insert content here")))
 
+_Note that actions can be localized. See [[Resource bundles and i18n]]._
+
 `(action)` also supports an `:icon` property which can be a `javax.swing.Icon`, a `java.net.URL` or something that looks like a file or URL after `(str)` has been applied to it. See `seesaw/action.clj` for an accurate list of options.
 
 The `:key` property takes an argument which is passed to `seesaw.keystroke/keystroke`. This sets the accelerator key for the action.
