@@ -6,8 +6,8 @@ Seesaw has built-in support for internationalization (i18n) and generally off-lo
 The basic idea is to create one or more properties files called resource bundles. A base file used for the default locale, and then any number of locale-specific specializations. The properties files must be on the classpath. Here's an example set of bundles:
 
     src/my_app/core.properties
-    src/my_app/core.properties_fr.properties
-    src/my_app/core.properties_de.properties
+    src/my_app/core_fr.properties
+    src/my_app/core_de.properties
 
 _(note that these could also go in a resources folder rather than src)_
 
