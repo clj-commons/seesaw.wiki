@@ -1,10 +1,11 @@
-## 1.2.0 (??)
+## 1.2.0 (September 8, 2011)
 
-* Support for resource bundles and i18n. [[Resource bundles and i18n]]. Special thanks to Meikel Brandmeyer.
+* Support for resource bundles and i18n. [[Resource bundles and i18n]]. Special thanks to Meikel Brandmeyer for [j18n](https://bitbucket.org/kotarak/j18n).
 * Basic drag-n-drop support. See [dnd.clj](https://github.com/daveray/seesaw/blob/develop/src/seesaw/dnd.clj) and [the example](https://github.com/daveray/seesaw/blob/develop/src/seesaw/examples/dnd.clj). 
 * Added `(bind/funnel)` support. Multiplex multiple binding chains together into a vector.
 * Added `(bind/b-swap!)` support. Friendlier use of atoms as in binding chains.
 * `(seesaw.chooser/choose-color)`
+* Support for custom file filters in `(seesaw.chooser/choose-file)`. Thanks to [Odyssomay](https://github.com/odyssomay)
 
 ## 1.1.0 (August 3, 2011)
 
