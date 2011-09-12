@@ -35,11 +35,11 @@ As an example, here's the same form using first `GridBagLayout` and then `MigLay
       :constraints ["wrap 2"
                     "[shrink 0]20px[200, grow, fill]"
                     "[shrink 0]5px[]"]
-      :items [[ "name:"     ] [(text (or name     ""))]
-              [ "category:" ] [(text (or category ""))]
-              [ "date:"     ] [(text (or date     ""))]
-              [ "comment:"  ] [(text (or comment  ""))]]))
-
+      :items [ ["name:"     ] [(text (or name     ""))]
+               ["category:" ] [(text (or category ""))]
+               ["date:"     ] [(text (or date     ""))]
+               ["comment:"  ] [(text (or comment  ""))]]))
+ 
     ;; GridBagLayout (DON'T DO THIS!)
     (let [lw 100, tw 200, wh 25]
       (form-panel
