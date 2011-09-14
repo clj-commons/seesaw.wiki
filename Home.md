@@ -7,7 +7,7 @@ Also, there are a number of blog posts on various Seesaw features here: [[http:/
 and [[Release Notes]].
 
 ## Usage
-See [tests](https://github.com/daveray/seesaw/tree/master/test/seesaw/test) and [src/seesaw/examples](https://github.com/daveray/seesaw/tree/master/src/seesaw/examples). Seriously, there are a lot of tests and they're pretty descriptive of how things work.
+See [tests](https://github.com/daveray/seesaw/tree/master/test/seesaw/test) and [test/seesaw/test/examples](https://github.com/daveray/seesaw/tree/master/src/seesaw/examples). Seriously, there are a lot of tests and they're pretty descriptive of how things work.
 
 Let's create a `JFrame`:
 
