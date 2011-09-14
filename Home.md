@@ -7,7 +7,7 @@ Also, there are a number of blog posts on various Seesaw features here: [[http:/
 and [[Release Notes]].
 
 ## Usage
-See [tests](https://github.com/daveray/seesaw/tree/master/test/seesaw/test) and [test/seesaw/test/examples](https://github.com/daveray/seesaw/tree/master/src/seesaw/examples). Seriously, there are a lot of tests and they're pretty descriptive of how things work.
+See [tests](https://github.com/daveray/seesaw/tree/develop/test/seesaw/test) and [test/seesaw/test/examples](https://github.com/daveray/seesaw/tree/develop/test/seesaw/test/examples). Seriously, there are a lot of tests and they're pretty descriptive of how things work.
 
 Let's create a `JFrame`:
 
@@ -15,10 +15,10 @@ Let's create a `JFrame`:
 
 This will create a `JFrame` with title "Hello" and a single label "Hi there". The `:content` property expects something that can be turned into a widget and uses it as the content pane of the frame. Any place where a widget is expected, one will be created depending on the argument (see [[Widgets]]). Note that by default a new frame is invisible. The `show!` function makes it visible. Same goes for dialogs.
 
-There are several examples at the moment. They're all in the `src/seesaw/examples` and can be run with `lein` like this:
+There are several examples at the moment. They're all in the [test/seesaw/test/examples](https://github.com/daveray/seesaw/tree/develop/test/seesaw/test/examples) and can be run with `lein` like this:
 
     $ lein deps
-    $ lein run -m seesaw.examples.<name-of-example>
+    $ lein run -m seesaw.test.examples.<name-of-example>
 
 To run the tests:
 
