@@ -1,3 +1,7 @@
+## 1.2.1 (???)
+
+* Spinner support. See [test/seesaw/test/examples/spinner.clj](https://github.com/daveray/seesaw/blob/develop/test/seesaw/test/examples/spinner.clj)
+
 ## 1.2.0 (September 8, 2011)
 
 * Support for resource bundles and i18n. [[Resource bundles and i18n]]. Special thanks to Meikel Brandmeyer for [j18n](https://bitbucket.org/kotarak/j18n) and Seesaw integration help.
