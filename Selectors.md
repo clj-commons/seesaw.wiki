@@ -22,3 +22,11 @@ Selectors follow the conventions established by [Enlive] (https://github.com/cgr
 * An exact Java class can be matched by including an exclamation mark in a Java class selector: `[:<javax.swing.JLabel!>]`. 
 
 See also [A Brief Note on Seesaw Selectors](http://blog.darevay.com/2011/06/a-brief-note-on-seesaw-selectors/) and the documentation for `(seesaw.core/select)`.
+
+## group-by-id
+The `(seesaw.core/group-by-id)` function is useful if you have several widgets in a form that you'd like to quickly grab and work with. Say you have widgets `:name`, `:address`, and `:phone` buried in some form. You could manually `(select)` for each one as described above, or use `(group-by-id)` and map destructuring:
+
+    (let [{:keys [name address phone]} (group-by-id root)]
+      (... do something with name, address, and phone widgets ...))
+
+`(group-by-id)` returns a map of widgets, keyed by their id. Widgets with no id are ignored. See doc for `(group-by-id)` for more info.
