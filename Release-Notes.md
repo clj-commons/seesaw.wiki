@@ -1,6 +1,7 @@
 ## 1.2.1 (???)
 
 * Spinner support. See [test/seesaw/test/examples/spinner.clj](https://github.com/daveray/seesaw/blob/develop/test/seesaw/test/examples/spinner.clj)
+* Added `group-by-id` to easily grab several widgets in a hierarchy. See doc and notes in [[Selectors]].
 
 ## 1.2.0 (September 8, 2011)
 
