@@ -2,6 +2,13 @@
 
 * Spinner support. See [test/seesaw/test/examples/spinner.clj](https://github.com/daveray/seesaw/blob/develop/test/seesaw/test/examples/spinner.clj)
 * Added `group-by-id` to easily grab several widgets in a hierarchy. See doc and notes in [[Selectors]].
+* Added `invoke-soon` which runs code immediately if already on the swing thread, otherwise sends it over with `invoke-later.
+* Support for binding to agents, i.e. as the value of the agent changes, route that value through a binding chain
+* Support for marshalling values to the swing thread in a binding chain. `bind/notify-later`, `bind/notify-now`, and `notify-soon`.
+* Added `:mnemonic` support for all buttons, not just actions. This includes all buttons, menu items, etc.
+* Added `(all-frames)` functions that nominally returns all frames in the JVM. Only useful for debugging and live editing. See doc.
+* Support for creating custom-drawn borders `(custom-border)`.
+
 
 ## 1.2.0 (September 8, 2011)
 
