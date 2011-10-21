@@ -6,8 +6,9 @@
 * Support for binding to agents, i.e. as the value of the agent changes, route that value through a binding chain
 * Support for marshalling values to the swing thread in a binding chain. `bind/notify-later`, `bind/notify-now`, and `notify-soon`.
 * Added `:mnemonic` support for all buttons, not just actions. This includes all buttons, menu items, etc.
-* Added `(all-frames)` functions that nominally returns all frames in the JVM. Only useful for debugging and live editing. See doc.
+* Added `(all-frames)` function that nominally returns all frames in the JVM. Only useful for debugging and live editing. See doc.
 * Support for creating custom-drawn borders `(custom-border)`.
+* Convenience function `(select-with)` which acts a more powerful version of `(partial (to-widget x) select)`.
 
 
 ## 1.2.0 (September 8, 2011)
