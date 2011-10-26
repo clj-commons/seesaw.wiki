@@ -1,5 +1,7 @@
 ## 1.2.1 (???)
 
+* Made sure that all tests and examples work on Clojure 1.3
+* Fixed [issue 61](https://github.com/daveray/seesaw/issues/61), a Clojure 1.3 compatibility issue
 * Spinner support. See [test/seesaw/test/examples/spinner.clj](https://github.com/daveray/seesaw/blob/develop/test/seesaw/test/examples/spinner.clj)
 * Added `group-by-id` to easily grab several widgets in a hierarchy. See doc and notes in [[Selectors]].
 * Added `invoke-soon` which runs code immediately if already on the swing thread, otherwise sends it over with `invoke-later.
