@@ -1,4 +1,4 @@
-## 1.2.1 (???)
+## 1.2.1 (October 25, 2011)
 
 * Made sure that all tests and examples work on Clojure 1.3
 * Fixed [issue 61](https://github.com/daveray/seesaw/issues/61), a Clojure 1.3 compatibility issue
