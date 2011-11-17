@@ -1,3 +1,9 @@
+## 1.2.2 (Not yet)
+
+* Basic SwingX support in `seesaw.swingx`. This is not comprehensive, but covers the biggies. Let me know if there's something missing that deserves wrapping.
+* All widget constructor functions now how publicly visible partner option maps. For example, `label` and `label-options`. This allows them to be reused as well as inspected. The whole `with-widget` thing just isn't working out.
+* Added a simple exception reporter for debugging. Call `(seesaw.debug/debug!)` to initialize. After that, any unhandled exceptions in the UI thread will pop up a window with info, rather than possibly being lost or not noticed in the console.
+
 ## 1.2.1 (October 25, 2011)
 
 * Made sure that all tests and examples work on Clojure 1.3
