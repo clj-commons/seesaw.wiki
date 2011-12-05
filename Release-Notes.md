@@ -1,6 +1,6 @@
 ## 1.2.2 (Not yet)
 
-* Basic SwingX support in `seesaw.swingx`. This is not comprehensive, but covers the biggies. Let me know if there's something missing that deserves wrapping. An demo/example of some of the features is [here](https://github.com/daveray/seesaw/blob/develop/test/seesaw/test/examples/swingx.clj)
+* Basic SwingX support in [seesaw.swingx](https://github.com/daveray/seesaw/blob/develop/src/seesaw/swingx.clj). This is not comprehensive, but covers the biggies. Let me know if there's something missing that deserves wrapping. A demo/example of some of the features is [here](https://github.com/daveray/seesaw/blob/develop/test/seesaw/test/examples/swingx.clj)
 * All widget constructor functions now have publicly visible partner option maps. For example, `label` and `label-options`. This allows them to be reused as well as inspected. The whole `with-widget` thing just isn't working out.
 * Added a simple exception reporter for debugging. Call `(seesaw.dev/debug!)` to initialize. After that, any unhandled exceptions in the UI thread will pop up a window with info, rather than possibly being lost or not noticed in the console.
 * Support for firing events from `(seesaw.tree/simple-tree-model)`. Thanks to [Stuart Campbell](https://github.com/harto) for this contribution.
