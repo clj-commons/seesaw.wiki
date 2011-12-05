@@ -1,4 +1,4 @@
-## 1.2.2 (Not yet)
+## 1.2.2 (December 4, 2011)
 
 * Basic SwingX support in [seesaw.swingx](https://github.com/daveray/seesaw/blob/develop/src/seesaw/swingx.clj). This is not comprehensive, but covers the biggies. Let me know if there's something missing that deserves wrapping. A demo/example of some of the features is [here](https://github.com/daveray/seesaw/blob/develop/test/seesaw/test/examples/swingx.clj)
 * All widget constructor functions now have publicly visible partner option maps. For example, `label` and `label-options`. This allows them to be reused as well as inspected. The whole `with-widget` thing just isn't working out.
