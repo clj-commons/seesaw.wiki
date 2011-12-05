@@ -1,13 +1,13 @@
 ## 1.2.2 (Not yet)
 
-* Basic SwingX support in `seesaw.swingx`. This is not comprehensive, but covers the biggies. Let me know if there's something missing that deserves wrapping.
-* All widget constructor functions now how publicly visible partner option maps. For example, `label` and `label-options`. This allows them to be reused as well as inspected. The whole `with-widget` thing just isn't working out.
-* Added a simple exception reporter for debugging. Call `(seesaw.debug/debug!)` to initialize. After that, any unhandled exceptions in the UI thread will pop up a window with info, rather than possibly being lost or not noticed in the console.
+* Basic SwingX support in `seesaw.swingx`. This is not comprehensive, but covers the biggies. Let me know if there's something missing that deserves wrapping. An demo/example of some of the features is [here](https://github.com/daveray/seesaw/blob/develop/test/seesaw/test/examples/swingx.clj)
+* All widget constructor functions now have publicly visible partner option maps. For example, `label` and `label-options`. This allows them to be reused as well as inspected. The whole `with-widget` thing just isn't working out.
+* Added a simple exception reporter for debugging. Call `(seesaw.dev/debug!)` to initialize. After that, any unhandled exceptions in the UI thread will pop up a window with info, rather than possibly being lost or not noticed in the console.
 * Support for firing events from `(seesaw.tree/simple-tree-model)`. Thanks to [Stuart Campbell](https://github.com/harto) for this contribution.
 * `:border` option can now take an i18n keyword to create a titled border.
-* Added `seesaw.bind/b-do`, which is a binding equivalent of `clojure.core/do`. Execute arbitrary code when triggered from a change in a bound value.
+* Added `seesaw.bind/b-do`, which is a binding equivalent of `clojure.core/do`. Execute arbitrary code when triggered by a change in a bound value.
 * `:selection` event wasn't implemented on `slider`. Fixed.
-* Major refactoring of event handling code. No API or functional change though.
+* Major refactoring and cleanup of event handling code. No API or functional change though.
 
 ## 1.2.1 (October 25, 2011)
 
