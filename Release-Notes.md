@@ -1,3 +1,15 @@
+## 1.2.3 (December Not Yet, 2011)
+
+* New functions, `(seesaw.dev/show-options)` and `(seesaw.dev/show-events)` which can be used at a REPL to query a widget for all supported options or events, respectively. This is part of an effort to reduce the level of Swing knowledge needed for Seesaw.
+* Implemented a single launcher for the Seesaw examples. Just run `lein run -m seesaw.test.examples.launcher` and you'll get a list of all available examples.
+* Implemented widget value semantics inspired heavily by the Clarity work of Stathis Sedaris. See `(seesaw.core.value)` and `(seesaw.core.value!)`. This is kind of a more convenient and sometimes more powerful unification of the existing `config`, `selection`, and `text` functions.
+  * Includes support for all widgets besides tables and trees
+  * Includes basic binding support so you can map the value of an atom (or whatever binding source) into the value of a widget
+* The default frame size is now 0x0 rather than 100x100j.
+*  Integrated Vladimir Matveev's (dpx-infinity) widget creation macro from issue #68.
+* Fixed bug in `mig-panel` that broke most common options
+* Fixed a number of bugs in i18n resources when used with actions.
+
 ## 1.2.2 (December 4, 2011)
 
 * Basic SwingX support in [seesaw.swingx](https://github.com/daveray/seesaw/blob/develop/src/seesaw/swingx.clj). This is not comprehensive, but covers the biggies. Let me know if there's something missing that deserves wrapping. A demo/example of some of the features is [here](https://github.com/daveray/seesaw/blob/develop/test/seesaw/test/examples/swingx.clj)
