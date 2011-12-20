@@ -7,7 +7,7 @@ This release includes several new features and bug fixes:
 * **Value Semantics** Implemented widget value semantics inspired heavily by the Clarity work of Stathis Sedaris. See `(seesaw.core.value)` and `(seesaw.core.value!)`. This is a more convenient and sometimes more powerful unification of the existing `config`, `selection`, and `text` functions.
   * Includes support for all widgets besides tables and trees
   * Includes basic binding support so you can map the value of an atom (or whatever binding source) into the value of a widget
-* `config` and friends can now be invoked on any Swing widget, even those not created with a Seesaw widget constructor.
+* **Improved Interop** `config` and friends can now be invoked on any Swing widget, even those not created with a Seesaw widget constructor.
 * **Example Launcher** Implemented a single launcher for the Seesaw examples. Just run `lein run -m seesaw.test.examples.launcher` and you'll get a list of all available examples.
 * Added `(seesaw.bind/filter)`
 * Added `:layout` option. Gets/sets widget layout manager.
