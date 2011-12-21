@@ -1,4 +1,4 @@
-## 1.3.0 (December Not Yet, 2011)
+## 1.3.0 (December 20, 2011)
 
 This release includes several new features and bug fixes:
 
