@@ -1,15 +1,14 @@
 I'm kind of dumb, so for my sanity, here's how I do a release. See also https://github.com/nvie/gitflow
 
+    # Run tests
+    ./autotest.sh
+
     # Start release
     git flow release start 1.0.2
     
     # Bump version number from 1.0.2-SNAPSHOT to 1.0.2
-    gvim project.clj  
-    
-    # Run tests, commit and close release branch
-    ./autotest.sh
-    git add .
-    git commit -m "Bumped version"
+    vim project.clj  
+    git commit -a -m "Bumped version for 1.0.2 release"
     git flow release finish 1.0.2
     
     # Switch to tagged release, build and push to clojars
@@ -22,7 +21,8 @@ I'm kind of dumb, so for my sanity, here's how I do a release. See also https://
     git checkout develop
     
     # Bump version from 1.0.2 to 1.0.3-SNAPSHOT
-    gvim project.clj
+    vim project.clj
+    git commit -a -m "Begin 1.0.3 dev"
     
     # Push everything back to github
     git push
