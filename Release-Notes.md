@@ -9,6 +9,7 @@ This release includes several new features and bug fixes:
   * Includes basic binding support so you can map the value of an atom (or whatever binding source) into the value of a widget
 * **Improved Interop** `config` and friends can now be invoked on any Swing widget, even those not created with a Seesaw widget constructor.
 * **Example Launcher** Implemented a single launcher for the Seesaw examples. Just run `lein run -m seesaw.test.examples.launcher` and you'll get a list of all available examples.
+* Added an experimental auto-scrolling log window in `(seesaw.widgets.log-window)`. This is generally useful, but mostly an experiment is how painful custom widget development is in Seesaw vs. raw Java.
 * Added `(seesaw.bind/filter)`
 * Added `:layout` option. Gets/sets widget layout manager.
 * The default frame size is now 0x0 rather than 100x100.
