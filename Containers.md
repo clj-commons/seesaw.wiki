@@ -1,6 +1,6 @@
 There are container creation functions which basically create `JPanel` instances with particular layouts. Here are some examples. Any place that a widget or list of widgets is expected, the widget coercion rules described above apply.
 
-The widgets held by most containers, with the exception of `BorderLayout`, are set with the `:items` option. As noted above, widget coercion rules apply. In the simplest cases, `:items` is just a list os widgets, but the exact format of the option varies with container type. For example, `(mig-panel)` takes a sequence of widget/constaint pairs.
+The widgets held by most containers, with the exception of `BorderLayout`, are set with the `:items` option. As noted above, widget coercion rules apply. In the simplest cases, `:items` is just a list of widgets, but the exact format of the option varies with container type. For example, `(mig-panel)` takes a sequence of widget/constaint pairs.
 
 A `FlowLayout` with some items:
 
