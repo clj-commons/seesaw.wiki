@@ -18,7 +18,7 @@ This will create a `JFrame` with title "Hello" and a single label "Hi there". Th
 There are several examples at the moment. They're all in the [test/seesaw/test/examples](https://github.com/daveray/seesaw/tree/develop/test/seesaw/test/examples). There's a launcher app that will run examples which you can start like this:
 
     $ lein deps
-    $ lein run -m seesaw.test.examples.launcher
+    $ lein run :examples
 
 or you can run individual examples like this:
 
