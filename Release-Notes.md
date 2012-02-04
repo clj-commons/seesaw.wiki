@@ -1,3 +1,18 @@
+## 1.3.1 (February ???, 2012)
+
+This release is primarily bug fixes and minor API extension driven by the Overtone widget effort.
+
+* Extended bindable to combobox, toggle button and friends
+* Extended (seesaw.bind/bind) to return a callable object. When called all registered listeners, etc are backed out. That is, is works like `(listen)` now. Note that the returned object is still a `Bindable`, it's just also callable as a function now.
+* Introduced `seesaw.mouse` with some helper functions for dealing with the mouse.
+* Extended `:foreground` and `:background` properties of `(seesaw.graphics/style)` to accept Paint objects instead of just colors. This allows use of gradients.
+* Support for linear and radial gradients
+* Added support for undecorated frames, i.e `JWindow`. See `(seesaw.core/window)`
+* Support for read-only `:location-on-screen` property of widgets.
+* Fixed occasional weird issues with arity exceptions from `invoke-later` macro.
+* Support for hyperlink events in editor pane. Also added an example of doing something with these links. See `test/seesaw/test/examples/editor_pane_hyperlink.clj`.
+* Fixed various problems with `styled-text`
+
 ## 1.3.0 (December 20, 2011)
 
 This release includes several new features and bug fixes:
