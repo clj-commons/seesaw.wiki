@@ -6,6 +6,23 @@ Also, there are a number of blog posts on various Seesaw features here: [[http:/
 
 and [[Release Notes]].
 
+[Here's a brief tutorial] (https://gist.github.com/1441520) that covers some Seesaw basics. It assumes no knowledge of Swing or Java.
+
+## Do I Have To Know Java and Swing? I used Swing once in 1999 and I hated it.
+
+For simple applications, NO. You might have to occasionally consult Javadocs. The doc string for most functions includes a link to the relevant Javadocs as necessary. BUT, Seesaw does it's best to make this unnecessary. Foremost in this effort are the `(seesaw.dev/show-options)` and `(seesaw.dev/show-events)` functions. If you're ever wondering what options a widget takes, or what events it generates, you can ask at the repl. For example, with a label:
+
+    user=> (use 'seesaw.core)
+    nil
+    user=> (use 'seesaw.dev)
+    nil
+    user=> (show-options (label))
+    ... prints a long list of options along with example values ...
+    user=> (show-events (label))
+    ... prints a long list of supported events ...
+
+For complex applications, probably. Seesaw does its best to make the common case easy and everything else possible. Seesaw operates on and returns raw Swing objects so you can always drop down to raw Swing if you need to do something fancy. If you find you're doing this a lot, please ask on the mailing list. I'd love to hear about any holes in Seesaw's API.
+
 ## Usage
 See [tests](https://github.com/daveray/seesaw/tree/develop/test/seesaw/test) and [test/seesaw/test/examples](https://github.com/daveray/seesaw/tree/develop/test/seesaw/test/examples). Seriously, there are a lot of tests and they're pretty descriptive of how things work.
 
@@ -15,7 +32,7 @@ Let's create a `JFrame`:
 
 This will create a `JFrame` with title "Hello" and a single label "Hi there". The `:content` property expects something that can be turned into a widget and uses it as the content pane of the frame. Any place where a widget is expected, one will be created depending on the argument (see [[Widgets]]). Note that by default a new frame is invisible. The `pack!` function sizes the frame for its content. The `show!` function makes it visible. Same goes for dialogs.
 
-There are several examples at the moment. They're all in the [test/seesaw/test/examples](https://github.com/daveray/seesaw/tree/develop/test/seesaw/test/examples). There's a launcher app that will run examples which you can start like this:
+There are many examples. They're all in the [test/seesaw/test/examples](https://github.com/daveray/seesaw/tree/develop/test/seesaw/test/examples) directory. There's a launcher app that will run examples which you can start like this:
 
     $ lein deps
     $ lein run :examples
@@ -36,7 +53,7 @@ Hopefully you see a nice wall of green. This runs lazytest in "watch" mode. The 
 * Write the code to make the test turn green again.
 * Refactor/cleanup, etc.
 
-One nice thing is that if you have an example (like in `src/seesaw/examples`) if you call the main function there, lazytest will basically run the example over and over again. So you get a workflow like:
+One nice thing is that if you have an example (like in `test/seesaw/test/examples`) if you call the main function there, lazytest will basically run the example over and over again. So you get a workflow like:
 
 * Write some of the example
 * Save
@@ -53,9 +70,11 @@ Here are topics covering most areas of Seesaw usage:
 * [[Widgets]] - How to create widgets to populate your frames. Also how to integrate custom widget you create or get from 3d parties.
 * [[Containers]] - All about container widgets, i.e. UI elements that simply contain other widgets like buttons, labels, etc.
 * [[Selectors]] - Using selectors to find widgets in your app
-* [[Actions]] - Defining "actions" that can be reused throughout your app in menus, buttons, etc.
 * [[Handling Events]] - Handling widget events
 * [[Handling Selection]] - Handling the current selection in a widget
+* [[Widget Value]] - The "value" of a widget
+* [Binding](http://blog.darevay.com/2011/07/seesaw-widget-binding/) - Creating widget dataflows, for example hooking the value of a checkbox to the enabled state of another widget.
+* [[Actions]] - Defining "actions" that can be reused throughout your app in menus, buttons, etc.
 * [[Dialogs]] - Tell the user stuff. Ask the user stuff.
 * [[Menus]] - Menu bars, context menus, etc
 * [[Colors]], [[Fonts]] - Specifying colors and fonts
@@ -63,7 +82,6 @@ Here are topics covering most areas of Seesaw usage:
 * [[Tables]] - Working with tables
 * [[Graphics]] - Drawing stuff on the screen and making custom widgets
 * [[Applets]] - How to jam Seesaw in an applet
-* [Binding](http://blog.darevay.com/2011/07/seesaw-widget-binding/) - Creating widget dataflows, for example hooking the value of a checkbox to the enabled state of another widget.
 * [[Resource Bundles and i18n]] - Super-easy internationalization support. But it's also generally useful for uni-language apps!!
 
 ## Native Look and Feel

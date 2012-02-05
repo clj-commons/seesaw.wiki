@@ -1,10 +1,10 @@
 There are container creation functions which basically create `JPanel` instances with particular layouts. Here are some examples. Any place that a widget or list of widgets is expected, the widget coercion rules described above apply.
 
-The widgets held by most containers, with the exception of `BorderLayout`, are set with the `:items` option. As noted above, widget coercion rules apply. In the simplest cases, `:items` is just a list of widgets, but the exact format of the option varies with container type. For example, `(mig-panel)` takes a sequence of widget/constaint pairs.
+The widgets held by most containers, with the exception of `(border-panel)`, are set with the `:items` option. As noted in [[Widgets]], widget coercion rules apply. In the simplest cases, `:items` is just a list of widgets, but the exact format of the option varies with container type. For example, `(mig-panel)` takes a sequence of widget/constraint pairs.
 
 A `FlowLayout` with some items:
 
-    (flow-panel 
+    (flow-panel
        :align :left
        :hgap 20
        :items ["Label" (action :handler alert "Button") "Another label"])
@@ -14,21 +14,26 @@ A `GridLayout` with 2 columns and a titled border:
     (grid-panel
       :border "Properties"
       :columns 2
-      :items ["Name" (text "Frank") 
+      :items ["Name" (text "Frank")
               "Address" (text "123 Main St")])
 
 A `BorderLayout` with labels at each position:
-    
-    (border-panel :hgap 10 :vgap 10 :center "CENTER" :north "NORTH" :south "SOUTH" :east "EAST" :west "WEST")
 
-There's also `(seesaw.mig/mig-panel)` which uses [MigLayout] (http://www.miglayout.com/), `(vertical-panel)`, `(horizontal-panel)`, `(border-panel)`, etc.
+    (border-panel :hgap 10 :vgap 10
+       :center "CENTER"
+       :north  "NORTH"
+       :south  "SOUTH"
+       :east   "EAST"
+       :west   "WEST")
 
-The `:items` option can also be modified with `(config!)` which will have the effect of clearing the container and repopulating it. If your familiar with Swing, you'll appreciate that the irritating details of this operation are taken care of by Seesaw.
+There's also `(seesaw.mig/mig-panel)` which uses [MigLayout] (http://www.miglayout.com/), `(vertical-panel)`, `(horizontal-panel)`, etc.
+
+The `:items` option can also be modified with `(config!)` which will have the effect of clearing the container and repopulating it. If you're familiar with Swing, you'll appreciate that the irritating details of this operation are taken care of by Seesaw.
 
 ## A Note on GridBagLayout
 Seesaw has rudimentary support for `GridBagLayout` in the `seesaw.core/form-panel` function. I don't recommend using this because it's half-baked and not as powerful as using MigLayout (`seesaw.mig`) or JGoodies (`seesaw.forms`). If you feel like you can improve this situation, by all means improve it and submit a pull request :)
 
-As an example, here's the same form using first `GridBagLayout` and then `MigLayout`. See how much simple mig is? _Example provided by Rémy Mouëza_.
+As an example, here's the same form using first `GridBagLayout` and then `MigLayout`. See how much simpler mig is? _Example provided by Rémy Mouëza_.
 
     ;; MigLayout
     (mig-panel
@@ -39,7 +44,7 @@ As an example, here's the same form using first `GridBagLayout` and then `MigLay
                ["category:" ] [(text (or category ""))]
                ["date:"     ] [(text (or date     ""))]
                ["comment:"  ] [(text (or comment  ""))]]))
- 
+
     ;; GridBagLayout (DON'T DO THIS!)
     (let [lw 100, tw 200, wh 25]
       (form-panel

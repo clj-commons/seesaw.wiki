@@ -1,4 +1,4 @@
-The `(selection)` and `(selection!)` functions handle the details of selection management for listboxes, checkboxes, toggle buttons, combo boxes, tables, etc. To get the current selection, just pass a widget (or something convertible to a widget) to `(selection`). It will always return the selected value, or `nil` if there is no selection:
+The `(selection)` and `(selection!)` functions handle the details of selection management for listboxes, checkboxes, toggle buttons, combo boxes, tables, etc. To get the current selection, just pass a widget (or something convertible to a widget) to `(selection)`. It will always return the selected value, or `nil` if there is no selection:
 
     (if-let [s (selection my-widget)]
       (println "Current selection is " s)
@@ -24,3 +24,6 @@ Pass `nil` to clear the selection. Like with `(selection)`, use the `multi?` opt
 
 ## Text Selection
 The selection of text widgets is also handled by the `(selection)` and `(selection!)` functions. As above, if the selection is empty, `nil` is returned. Otherwise, a vector with the start and end positions of the selection range will be returned.
+
+_Selection is sometimes, but not always, the same as the "value" of a widget. See [[Widget Values]] for more info._
+

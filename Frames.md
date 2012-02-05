@@ -1,8 +1,8 @@
-A typical Swing app will stick everything inside an instance of [JFrame] (http://download.oracle.com/javase/6/docs/api/javax/swing/JFrame.html). Create a `JFrame` in Seesaw with the `(frame)` function: 
+A typical Swing app will stick everything inside an instance of [JFrame] (http://download.oracle.com/javase/6/docs/api/javax/swing/JFrame.html).  A frame is just a top-level window with a border and the usual decorations provided by the OS or window manager. Create a frame in Seesaw with the `(frame)` function:
 
     (frame :title "An example", :on-close :exit, :content "Some Content")
 
-The `(frame)` function will return a non-visible instance of JFrame. Use `(seesaw.core/show!)` to make it visible.
+The `(frame)` function will return a non-visible frame. Use `(seesaw.core/show!)` to make it visible.
 
 `(frame)` takes a number of options (see the code and tests), but a few are pretty important:
 
@@ -19,9 +19,15 @@ The `(frame)` function will return a non-visible instance of JFrame. Use `(seesa
 </tr>
 </table>
 
-As mentioned above, use `(show!)` to make a frame visible. Additionally, to automatically size the frame to use the preferred size of its content, use the `(pack!)` function before showing the frame. This will override any `:size` setting you may have set on the frame. YMMV with pack!. Here's an idiomatic way of creating, packing and showing a frame:
+Like with [[Widgets]], the `(seesaw.dev/show-options)` function can be used to explore the options available on a frame.
+
+As mentioned above, use `(show!)` to make a frame visible. Additionally, to automatically size the frame to use the preferred size of its content, use the `(pack!)` function before showing the frame. This will override any `:size` setting you may have set on the frame. YMMV with `pack!`. Here's an idiomatic way of creating, packing and showing a frame:
 
     (->
       (frame :title "HI!" ... more options ...)
       pack!
       show!)
+
+You can always get back your frame from an event or one of its constituent widgets using the `(seesaw.core/to-root)` function.
+
+Now, go read about [[Widgets]] so you'll have something to stick in the frame.
