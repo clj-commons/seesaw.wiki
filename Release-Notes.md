@@ -2,6 +2,7 @@
 
 This release is primarily bug fixes and minor API extension driven by the Overtone widget effort.
 
+* All widgets now support a `:user-data` option at creation time which associates an arbitrary value with the widget. Accessible later with `(seesaw.core/user-data)`.
 * Extended bindable to combobox, toggle button and friends
 * Extended (seesaw.bind/bind) to return a callable object. When called all registered listeners, etc are backed out. That is, is works like `(listen)` now. Note that the returned object is still a `Bindable`, it's just also callable as a function now.
 * Introduced `seesaw.mouse` with some helper functions for dealing with the mouse.
