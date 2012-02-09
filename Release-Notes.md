@@ -2,6 +2,8 @@
 
 This release is primarily bug fixes and minor API extension driven by the Overtone widget effort.
 
+* All widgets created by Seesaw now support the `:paint` option originally only supported by `canvase` and `paintable`.
+* `(seesaw.core/paintable)` is now deprecated (also see change below).
 * BREAKING CHANGE: The first argument to `(seesaw.core/paintable)` must now be a class. Passing the name of a widget constructor function no londer works. So instead of `(paintable label ...)`, do `(paintable javax.swing.JLabel ...)` instead.
 * BREAKING CHANGE: Eliminated `with-widget` which was a failed extensibility experiment. If you want to customize an Swing existing class, just subclass it, instantiate it, and call `config!` on it.
 * All widgets now support a `:user-data` option at creation time which associates an arbitrary value with the widget. Accessible later with `(seesaw.core/user-data)`.
