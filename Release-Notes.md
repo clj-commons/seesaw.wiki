@@ -2,6 +2,9 @@
 
 This release is primarily bug fixes and minor API extension driven by the Overtone widget effort.
 
+* full-screen support for frames. See `seesaw.core/toggle-full-screen!` and `seesaw.test.examples.full-screen`.
+* Support for undecorated frames. See `seesaw.core/window`.
+* Added `seesaw.core/request-focus!` function which correctly gives keyboard focus to a widget.
 * All widgets created by Seesaw now support the `:paint` option originally only supported by `canvase` and `paintable`.
 * `(seesaw.core/paintable)` is now deprecated (also see change below).
 * BREAKING CHANGE: The first argument to `(seesaw.core/paintable)` must now be a class. Passing the name of a widget constructor function no londer works. So instead of `(paintable label ...)`, do `(paintable javax.swing.JLabel ...)` instead.
@@ -17,6 +20,7 @@ This release is primarily bug fixes and minor API extension driven by the Overto
 * Fixed occasional weird issues with arity exceptions from `invoke-later` macro.
 * Support for hyperlink events in editor pane. Also added an example of doing something with these links. See `test/seesaw/test/examples/editor_pane_hyperlink.clj`.
 * Fixed various problems with `styled-text`
+* Extended selection support to the active tab of tabbed panels.
 
 ## 1.3.0 (December 20, 2011)
 
@@ -68,7 +72,7 @@ This release includes several new features and bug fixes:
 ## 1.2.0 (September 8, 2011)
 
 * Support for resource bundles and i18n. [[Resource bundles and i18n]]. Special thanks to Meikel Brandmeyer for [j18n](https://bitbucket.org/kotarak/j18n) and Seesaw integration help.
-* Basic drag-n-drop support. See [dnd.clj](https://github.com/daveray/seesaw/blob/develop/src/seesaw/dnd.clj) and [the example](https://github.com/daveray/seesaw/blob/develop/src/seesaw/examples/dnd.clj). 
+* Basic drag-n-drop support. See [dnd.clj](https://github.com/daveray/seesaw/blob/develop/src/seesaw/dnd.clj) and [the example](https://github.com/daveray/seesaw/blob/develop/src/seesaw/examples/dnd.clj).
 * Added `(bind/funnel)` support. Multiplex multiple binding chains together into a vector.
 * Added `(bind/b-swap!)` support. Friendlier use of atoms as in binding chains.
 * `(seesaw.chooser/choose-color)`
@@ -95,7 +99,7 @@ Breaking Changes:
 * Fix for issue 49, crash when removing last row from table
 * text selection support
 * CaretListener support
-* :divider-size, :resize-weight, and :one-touch-expandable? for splitter 
+* :divider-size, :resize-weight, and :one-touch-expandable? for splitter
 * Support for corners, row headers and column headers and scrollables
 * :selection-mode support of lists and trees
 * TreeExpansionListener and TreeWillExpandListener support
@@ -118,7 +122,7 @@ Lots of outside help on this one:
 * Started working on removing all the reflection
 * Added :selection-mode support for `(seesaw.chooser/choose-file)`. Conributed by [frericksm] (https://github.com/frericksm)
 * Support for [JGoodies forms] (http://www.jgoodies.com/freeware/forms/), `(seesaw.forms)`. Contributed by [Meikel Brandmeyer] (http://kotka.de/)
-* Support for CSS color names and 3-digit hex colors 
+* Support for CSS color names and 3-digit hex colors
 * Row keys not present in a table's column spec are still remembered and returned by `(seesaw.table/value-at)`. This provides an easy mechanism for associating hidden data with rows.
 
 Breaking changes:
