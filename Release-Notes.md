@@ -1,14 +1,15 @@
-## 1.3.1 (February ???, 2012)
+## 1.4.0 (March 5, 2012)
 
 This release is primarily bug fixes and minor API extension driven by the Overtone widget effort.
 
+* Seesaw is now built and tested on [travis-ci] (https://secure.travis-ci.org/#!/daveray/seesaw)
+* BREAKING CHANGE: The first argument to `(seesaw.core/paintable)` must now be a class. Passing the name of a widget constructor function no londer works. So instead of `(paintable label ...)`, do `(paintable javax.swing.JLabel ...)` instead. Note below that everything supports the `:paint` option now so `paintable` isn't really needed anymore.
+* BREAKING CHANGE: Eliminated `with-widget` which was a failed extensibility experiment. If you want to customize an Swing existing class, just subclass it, instantiate it, and call `config!` on it.
+* All widgets created by Seesaw now support the `:paint` option originally only supported by `canvase` and `paintable`.
 * full-screen support for frames. See `seesaw.core/toggle-full-screen!` and `seesaw.test.examples.full-screen`.
 * Support for undecorated frames. See `seesaw.core/window`.
 * Added `seesaw.core/request-focus!` function which correctly gives keyboard focus to a widget.
-* All widgets created by Seesaw now support the `:paint` option originally only supported by `canvase` and `paintable`.
 * `(seesaw.core/paintable)` is now deprecated (also see change below).
-* BREAKING CHANGE: The first argument to `(seesaw.core/paintable)` must now be a class. Passing the name of a widget constructor function no londer works. So instead of `(paintable label ...)`, do `(paintable javax.swing.JLabel ...)` instead.
-* BREAKING CHANGE: Eliminated `with-widget` which was a failed extensibility experiment. If you want to customize an Swing existing class, just subclass it, instantiate it, and call `config!` on it.
 * All widgets now support a `:user-data` option at creation time which associates an arbitrary value with the widget. Accessible later with `(seesaw.core/user-data)`.
 * Extended bindable to combobox, toggle button and friends
 * Extended (seesaw.bind/bind) to return a callable object. When called all registered listeners, etc are backed out. That is, is works like `(listen)` now. Note that the returned object is still a `Bindable`, it's just also callable as a function now.
