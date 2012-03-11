@@ -23,6 +23,9 @@ For simple applications, NO. You might have to occasionally consult Javadocs. Th
 
 For complex applications, probably. Seesaw does its best to make the common case easy and everything else possible. Seesaw operates on and returns raw Swing objects so you can always drop down to raw Swing if you need to do something fancy. If you find you're doing this a lot, please ask on the mailing list. I'd love to hear about any holes in Seesaw's API.
 
+## I think Swing looks like !@#$. What can I do about that?
+Try out the [Substance/Insubstantial](https://github.com/Insubstantial/insubstantial) skins. There's an example of using Seesaw with Substance [here](https://github.com/daveray/seesaw/tree/develop/examples/substance). It's really pretty easy to add and totally non-invasive. Just add a dependency and a function call or command-line option.
+
 ## Usage
 See [tests](https://github.com/daveray/seesaw/tree/develop/test/seesaw/test) and [test/seesaw/test/examples](https://github.com/daveray/seesaw/tree/develop/test/seesaw/test/examples). Seriously, there are a lot of tests and they're pretty descriptive of how things work.
 

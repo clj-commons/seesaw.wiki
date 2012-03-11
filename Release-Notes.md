@@ -1,3 +1,7 @@
+## 1.4.1 (??)
+
+* Added an example of using the [Substance/Insubstantial](https://github.com/Insubstantial/insubstantial) look and feel(s) with Seesaw. See `examples/substance`. It's standalone because I'm not adding Insubstantial to the Seesaw deps just yet, or wrapping it.
+
 ## 1.4.0 (March 5, 2012)
 
 This release is primarily bug fixes and minor API extension driven by the Overtone widget effort.
