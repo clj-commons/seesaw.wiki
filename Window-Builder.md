@@ -51,7 +51,9 @@ I'm not going to go into all the details of building the form other than one imp
 * Right-click on the Properties panel and click `Show Advanced Properties`
 * For every widget you'd like to expose, set its `name` property. This will end up being the Seesaw widget `:id`
 
-Build your form as you like.
+Build your form as you like. Here's what the form builder looks like:
+
+<img src="https://github.com/downloads/daveray/seesaw/window-builder.png"/>
 
 ## Using the form from Seesaw
 Once your form is built in Window builder you can mercifully return to Clojure land. First, you'll need to make sure the Java code is compiled:
