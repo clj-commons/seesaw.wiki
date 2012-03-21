@@ -19,8 +19,8 @@ Without further ado, here are the coercions:
   <tr><td>java.util.EventObject (for example in an event handler)</td><td>return the event source</td></tr>
   <tr><td>java.awt.Dimension</td><td>return Box/createRigidArea</td></tr>
   <tr><td>java.swing.Action</td><td>return a button using the action</td></tr>
-  <tr><td>:fill-h</td><td>Box/createHorizontalGlue</td></tr>
-  <tr><td>:fill-v</td><td>Box/createVerticalGlue</td></tr>
+  <tr><td>:fill-h</td><td>Box/createHorizontalGlue - fill extra horizontal space</td></tr>
+  <tr><td>:fill-v</td><td>Box/createVerticalGlue - fill extra vertical space </td></tr>
   <tr><td>[:fill-h n], e.g. <code>[:fill-h 99]<code></td><td>Box/createHorizontalStrut with width n</td></tr>
   <tr><td>[:fill-v n]</td><td>Box/createVerticalStrut with height n</td></tr>
   <tr><td>[width :by height]</td><td>create rigid area with given dimensions</td></tr>
