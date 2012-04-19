@@ -1,5 +1,8 @@
 ## 1.4.1 (??)
 
+* Modified `(listen)` to accept vars (presumably pointing to functions) as handlers in addition to functions. This can make working the repl a little more pleasant because you can redefine handler functions after they've been registered.
+* Meta data values on frames were inexplicably stored as weak references causing random disappearance of values and general mayhem. Fixed.
+* Fixed bug in `:font` property of styled-text. Issue #81
 * Added an example of using the [Substance/Insubstantial](https://github.com/Insubstantial/insubstantial) look and feel(s) with Seesaw. See `examples/substance`. It's standalone because I'm not adding Insubstantial to the Seesaw deps just yet, or wrapping it.
 
 ## 1.4.0 (March 5, 2012)
