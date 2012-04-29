@@ -1,4 +1,4 @@
-## 1.4.1 (??)
+## 1.4.1 (April 28, 2012)
 
 * Modified `(listen)` to accept vars (presumably pointing to functions) as handlers in addition to functions. This can make working the repl a little more pleasant because you can redefine handler functions after they've been registered.
 * Meta data values on frames were inexplicably stored as weak references causing random disappearance of values and general mayhem. Fixed.
