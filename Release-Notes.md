@@ -1,3 +1,13 @@
+## 1.4.2 (July 17, 2012)
+
+* Improved full-screen toggling support. Thanks to @autheredelstein
+* Basic clipboard support. See `seesaw.clipboard`
+* Added `:layout-orientation` support to listbox
+* Fixes for "hidden" table columns being killed by `update-at!` calls
+* Support for `:all-files?` option on file chooser. Thanks @kotarak.
+* Use `j18n v1.0.1`.
+* Support for RSyntax highlighting editor. See `seesaw.rsyntax/text-area`.
+
 ## 1.4.1 (April 28, 2012)
 
 * Modified `(listen)` to accept vars (presumably pointing to functions) as handlers in addition to functions. This can make working the repl a little more pleasant because you can redefine handler functions after they've been registered.
