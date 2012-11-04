@@ -37,8 +37,9 @@ This will create a `JFrame` with title "Hello" and a single label "Hi there". Th
 
 There are many examples. They're all in the [test/seesaw/test/examples](https://github.com/daveray/seesaw/tree/develop/test/seesaw/test/examples) directory. There's a launcher app that will run examples which you can start like this:
 
-    $ lein deps
-    $ lein run :examples
+    $ lein examples
+
+_Note that Seesaw uses Leiningen 2 now!_
 
 or you can run individual examples like this:
 
@@ -47,9 +48,9 @@ or you can run individual examples like this:
 
 To run the tests:
 
-    $ ./autotest.sh
+    $ ./lazytest.sh
 
-Hopefully you see a nice wall of green. This runs lazytest in "watch" mode. The tests will be re-run every time you modify a file. Basically all my development is like this:
+Hopefully you see a nice wall of green. Also, `./lazytest-watch.sh` runs lazytest in "watch" mode. The tests will be re-run every time you modify a file. Basically all my development is like this:
 
 * Start the autotester and make sure everything's green
 * Write the test and watch for red or an exception
