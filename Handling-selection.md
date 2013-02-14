@@ -6,7 +6,7 @@ The `(selection)` and `(selection!)` functions handle the details of selection m
 
 For multi-selection, `(selection)` takes an options map:
 
-    (doseq [s (selection {:multi? true} my-list)]
+    (doseq [s (selection my-list {:multi? true})]
       (println "Selected: " s))
 
 Note that you can apply `(selection)` to event objects as well:
