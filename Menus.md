@@ -4,7 +4,7 @@ Here's how you can make a menu bar full of menus:
       :menubar 
         (menubar :items 
           [(menu :text "File" :items [new-action open-action save-action exit-action])
-           (menu :text "Edit" :items [copy-action paste-action])))
+           (menu :text "Edit" :items [copy-action paste-action])]))
 
 _Note that calling the `(native!)` function at startup will ensure that the menu bar goes in the right spot on OSX._
 
