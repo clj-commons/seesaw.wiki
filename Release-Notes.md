@@ -1,3 +1,13 @@
+## 1.4.3 (March ?, 2013)
+* Add `org.clojure/clojure` exclusion for `j18n` (#102)
+* Windows scripts for running tests. Thanks to @AtKaaZ
+* Fixed bug in button-group doc (#116)
+* Fix behavior of `(seesaw.table/value-at)` when row index is out of bounds (#113)
+* Fix behavior of `(seesaw.table/update-at!)` when given multiple arguments (#110)
+* Fix `add!` for Mig layout
+* Moved to lein2 for development
+* Upgrade `rsyntaxarea` to 2.0.4.1
+
 ## 1.4.2 (July 17, 2012)
 
 * Improved full-screen toggling support. Thanks to @autheredelstein
