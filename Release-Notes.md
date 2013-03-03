@@ -1,4 +1,4 @@
-## 1.4.3 (March ?, 2013)
+## 1.4.3 (March 2, 2013)
 * Add `org.clojure/clojure` exclusion for `j18n` (#102)
 * Windows scripts for running tests. Thanks to @AtKaaZ
 * Fixed bug in button-group doc (#116)
