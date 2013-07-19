@@ -33,7 +33,7 @@ The `:items` option can also be modified with `(config!)` which will have the ef
 ## A Note on GridBagLayout
 Seesaw has rudimentary support for `GridBagLayout` in the `seesaw.core/form-panel` function. I don't recommend using this because it's half-baked and not as powerful as using MigLayout (`seesaw.mig`) or JGoodies (`seesaw.forms`). If you feel like you can improve this situation, by all means improve it and submit a pull request :)
 
-As an example, here's the same form using first `GridBagLayout` and then `MigLayout`. See how much simpler mig is? _Example provided by Rémy Mouëza_.
+As an example, here's the same form using first `MigLayout` and then `GridBagLayout`. See how much simpler mig is? _Example provided by Rémy Mouëza_.
 
     ;; MigLayout
     (mig-panel
@@ -84,4 +84,3 @@ As an example, here's the same form using first `GridBagLayout` and then `MigLay
                     :gridy 3 :gridx 1
                     :gridwidth :remainder]
                   ]))
-
