@@ -1,3 +1,14 @@
+## 1.4.4 (October 10, 2013)
+* Improve retrieval of available language mappings in rsyntaxttextarea. Thanks to @AdamClements 
+* Fix for IllegalArgumentException when getting (config x :size). Thanks to @houghcr
+* Add ability to specify column class in table-model. Thanks to @chiaolun
+* Handle component tab titles in tab panel selection.
+* New `seesaw.core/confirm` function for confirmation dialogs. Thanks to @ummels
+* Improved :import option on default-transfer-handler to allow checking of data before accepting import. Thanks to @davesann 
+* Support for `:listen` options when constructing a frame
+* Support for multiple frame icons. Thanks to @ummels
+* Layout manipulation for `card-panel`
+
 ## 1.4.3 (March 2, 2013)
 * Add `org.clojure/clojure` exclusion for `j18n` (#102)
 * Windows scripts for running tests. Thanks to @AtKaaZ
