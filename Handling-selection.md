@@ -25,5 +25,5 @@ Pass `nil` to clear the selection. Like with `(selection)`, use the `multi?` opt
 ## Text Selection
 The selection of text widgets is also handled by the `(selection)` and `(selection!)` functions. As above, if the selection is empty, `nil` is returned. Otherwise, a vector with the start and end positions of the selection range will be returned.
 
-_Selection is sometimes, but not always, the same as the "value" of a widget. See [[Widget Values]] for more info._
+_Selection is sometimes, but not always, the same as the "value" of a widget. See [[Widget Value]] for more info._
 
