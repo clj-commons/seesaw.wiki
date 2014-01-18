@@ -11,6 +11,24 @@ First, for "simplicity", we'll need the `lein-eclipse` plugin:
 
     $ lein plugin install lein-eclipse 1.0.0
 
+***
+
+###New for lein2
+Plug-ins deprecated.
+
+Edit/create `~/.lein/profiles.clj`
+
+Add this entry:
+
+    {:user
+      {
+      :java-cmd "C:\\Program Files\\Java\\jdk1.7.0_40\\bin\\java.exe" ;or whatever your path is
+      :plugins [[lein2-eclipse "2.0.0"]   ]
+      }
+    }
+
+***
+
 Next, set up our project:
 
     $ lein new window-builder
