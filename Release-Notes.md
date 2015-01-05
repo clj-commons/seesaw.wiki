@@ -1,3 +1,6 @@
+## 1.4.5 (January 5, 2015)
+It's been a while. This release has several bug fixes accumulated over the last year. Thanks to: @MIvanchev, @mpietrzak, @schmee, @gudmunduregill, @violahs, @ypsilon-takai, @ska2342, @marcliberatore, @jes5199.
+
 ## 1.4.4 (October 10, 2013)
 * Improve retrieval of available language mappings in rsyntaxttextarea. Thanks to @AdamClements 
 * Fix for IllegalArgumentException when getting (config x :size). Thanks to @houghcr
