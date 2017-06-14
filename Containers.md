@@ -26,7 +26,7 @@ A `BorderLayout` with labels at each position:
        :east   "EAST"
        :west   "WEST")
 
-There's also `(seesaw.mig/mig-panel)` which uses [MigLayout] (http://www.miglayout.com/), `(vertical-panel)`, `(horizontal-panel)`, etc.
+There's also `(seesaw.mig/mig-panel)` which uses [MigLayout](http://www.miglayout.com/), `(vertical-panel)`, `(horizontal-panel)`, etc.
 
 The `:items` option can also be modified with `(config!)` which will have the effect of clearing the container and repopulating it. If you're familiar with Swing, you'll appreciate that the irritating details of this operation are taken care of by Seesaw.
 
