@@ -6,7 +6,7 @@ Also, there are a number of blog posts on various Seesaw features here: [[http:/
 
 and [[Release Notes]].
 
-[Here's a brief tutorial] (https://gist.github.com/1441520) that covers some Seesaw basics. It assumes no knowledge of Swing or Java.
+[Here's a brief tutorial](https://gist.github.com/1441520) that covers some Seesaw basics. It assumes no knowledge of Swing or Java.
 
 ## Do I Have To Know Java and Swing? I used Swing once in 1999 and I hated it.
 
@@ -94,7 +94,7 @@ Call the `(native!)` function early in your program (like before any other Swing
 
 ## A Note on Threading
 
-As noted [here] (http://download.oracle.com/javase/6/docs/api/javax/swing/package-summary.html#threading) Swing is single threaded nearly all UI operations should be executed on the Swing UI dispatch thread. To facilitate this, Seesaw includes the `(invoke-now)` and `(invoke-later)` macros. The former executes forms on the UI thread and waits for their completion, while the latter simply schedules the forms for execution sometime in the future.
+As noted [here](http://download.oracle.com/javase/6/docs/api/javax/swing/package-summary.html#threading) Swing is single threaded nearly all UI operations should be executed on the Swing UI dispatch thread. To facilitate this, Seesaw includes the `(invoke-now)` and `(invoke-later)` macros. The former executes forms on the UI thread and waits for their completion, while the latter simply schedules the forms for execution sometime in the future.
 
 A typical use for `(invoke-later)` is to get things going in an app:
 
