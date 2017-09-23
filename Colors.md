@@ -11,7 +11,7 @@ Colors can be specified in the following ways (using the `:foreground` property 
 Here's a label with blue text and a red background:
 
     (label :text "Hideous"
-           :opaque true
+           :opaque? true
            :foreground (color 0 0 255)
            :background "#FF0000")
 
