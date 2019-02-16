@@ -7,7 +7,7 @@ A `FlowLayout` with some items:
     (flow-panel
        :align :left
        :hgap 20
-       :items ["Label" (action :handler alert "Button") "Another label"])
+       :items ["Label" (action :handler (fn [e] (alert "Hello!")) :name "Button") "Another label"])
 
 A `GridLayout` with 2 columns and a titled border:
 
