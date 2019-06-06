@@ -77,7 +77,7 @@ Here are topics covering most areas of Seesaw usage:
 * [[Handling Events]] - Handling widget events
 * [[Handling Selection]] - Handling the current selection in a widget
 * [[Widget Value]] - The "value" of a widget
-* [Binding](http://blog.darevay.com/2011/07/seesaw-widget-binding/) - Creating widget dataflows, for example hooking the value of a checkbox to the enabled state of another widget.
+* [[Binding]] - Creating widget dataflows, for example hooking the value of a checkbox to the enabled state of another widget.
 * [[Actions]] - Defining "actions" that can be reused throughout your app in menus, buttons, etc.
 * [[Dialogs]] - Tell the user stuff. Ask the user stuff.
 * [[Menus]] - Menu bars, context menus, etc
