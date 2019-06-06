@@ -32,10 +32,10 @@ So, the framework’s workhorse function is `(seesaw.bind/bind)`. It takes a lis
 
 So, for example, we can bind the value of a text box to an atom:
 
-```
- (let [txt (text)
-        a   (atom)]
-    (bind txt a))
+```clojure
+(let [txt (text)
+      a   (atom)]
+(bind txt a))
 ```
  
 when the user types in the text box, the atom’s value changes to match it. There are several bindables already supported:
@@ -49,30 +49,30 @@ when the user types in the text box, the atom’s value changes to match it. The
 
 Now back to our example. Here’s the annotated code for binding the search pattern logic. Here `pattern` is a text box, and `status` is a label:
 
-```
+```clojure
+(b/bind 
+  ; As the text of the textbox changes ...
+  pattern
+  ; Convert it to a regex, or nil if it's invalid
+  (b/transform #(try (re-pattern %) (catch Exception e nil)))
+  ; Now tee into two chains ...
+  (b/tee
+    ; The first path sets the color of the text box depending
+    ; on whether the regex was valid
     (b/bind 
-      ; As the text of the textbox changes ...
-      pattern
-      ; Convert it to a regex, or nil if it's invalid
-      (b/transform #(try (re-pattern %) (catch Exception e nil)))
-      ; Now tee into two chains ...
-      (b/tee
-        ; The first path sets the color of the text box depending
-        ; on whether the regex was valid
-        (b/bind 
-          (b/transform #(if % "white" "lightcoral")) 
-          (b/property pattern :background))
-        ; The second path sets the text of the status label
-        (b/bind 
-          (b/transform #(if % "Ready" "Invalid regex")) 
-          status)))
+      (b/transform #(if % "white" "lightcoral")) 
+      (b/property pattern :background))
+    ; The second path sets the text of the status label
+    (b/bind 
+      (b/transform #(if % "Ready" "Invalid regex")) 
+      status)))
 ```
 
 Kinda cool? Similarly, we can hook a checkbox to the textbox enablement:
 
-```
-    (b/bind (b/selection (select f [:#enable]))
-            (b/property  (select f [:#search]) :enabled?))
+```clojure
+(b/bind (b/selection (select f [:#enable]))
+        (b/property  (select f [:#search]) :enabled?))
 ```
 
 In this example, we’re using Seesaw selectors to find the checkbox (`:#enable`) and search text box (`:#search`).
