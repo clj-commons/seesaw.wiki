@@ -81,6 +81,6 @@ In this example, we’re using Seesaw selectors to find the checkbox (`:#enable`
 
 ## Conclusion
 
-I think this covers a lot of the tedious UI state management tasks that come up. Although atom binding is supported, it doesn’t seem like something you want to be doing often. It’s just doesn’t seem Clojure-y to me. Maybe a bindable atom that works more like `[(clojure.core/swap!)](http://clojure.github.com/clojure/clojure.core-api.html#clojure.core/swap!)` than `[(clojure.core/reset!)](http://clojure.github.com/clojure/clojure.core-api.html#clojure.core/reset!)` would be more appealing.
+I think this covers a lot of the tedious UI state management tasks that come up. Although atom binding is supported, it doesn’t seem like something you want to be doing often. It’s just doesn’t seem Clojure-y to me. Maybe a bindable atom that works more like [`(clojure.core/swap!)`](http://clojure.github.com/clojure/clojure.core-api.html#clojure.core/swap!) than [`(clojure.core/reset!)`](http://clojure.github.com/clojure/clojure.core-api.html#clojure.core/reset!) would be more appealing.
 
 I’m looking for feedback, so if you find this interesting, useful, or offensive, please let me know!
