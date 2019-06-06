@@ -12,15 +12,16 @@ and [[Release Notes]].
 
 For simple applications, NO. You might have to occasionally consult Javadocs. The doc string for most functions includes a link to the relevant Javadocs as necessary. BUT, Seesaw does it's best to make this unnecessary. Foremost in this effort are the `(seesaw.dev/show-options)` and `(seesaw.dev/show-events)` functions. If you're ever wondering what options a widget takes, or what events it generates, you can ask at the repl. For example, with a label:
 
-    user=> (use 'seesaw.core)
-    nil
-    user=> (use 'seesaw.dev)
-    nil
-    user=> (show-options (label))
-    ... prints a long list of options along with example values ...
-    user=> (show-events (label))
-    ... prints a long list of supported events ...
-
+```clojure
+user=> (use 'seesaw.core)
+nil
+user=> (use 'seesaw.dev)
+nil
+user=> (show-options (label))
+; ... prints a long list of options along with example values ...
+user=> (show-events (label))
+; ... prints a long list of supported events ...
+```
 For complex applications, probably. Seesaw does its best to make the common case easy and everything else possible. Seesaw operates on and returns raw Swing objects so you can always drop down to raw Swing if you need to do something fancy. If you find you're doing this a lot, please ask on the mailing list. I'd love to hear about any holes in Seesaw's API.
 
 ## I think Swing looks like !@#$. What can I do about that?
@@ -31,7 +32,9 @@ See [tests](https://github.com/daveray/seesaw/tree/develop/test/seesaw/test) and
 
 Let's create a `JFrame`:
 
-    (-> (frame :title "Hello" :content "Hi there") pack! show!)
+```clojure
+(-> (frame :title "Hello" :content "Hi there") pack! show!)
+```
 
 This will create a `JFrame` with title "Hello" and a single label "Hi there". The `:content` property expects something that can be turned into a widget and uses it as the content pane of the frame. Any place where a widget is expected, one will be created depending on the argument (see [[Widgets]]). Note that by default a new frame is invisible. The `pack!` function sizes the frame for its content. The `show!` function makes it visible. Same goes for dialogs.
 
@@ -98,6 +101,8 @@ As noted [here](http://download.oracle.com/javase/6/docs/api/javax/swing/package
 
 A typical use for `(invoke-later)` is to get things going in an app:
 
-    (defn -main [& args]
-      (invoke-later
-        (show! (frame :title "Hello" :content (button :text "Push me")))))
+```clojure
+(defn -main [& args]
+  (invoke-later
+    (show! (frame :title "Hello" :content (button :text "Push me")))))
+```
