@@ -5,13 +5,15 @@ Please see [table.clj](https://github.com/daveray/seesaw/blob/master/src/seesaw/
 ## Create a table
 So, let's create a table with some initial data:
 
-    (table 
-      :model [
-        :columns [{:key :name, :text "Name"} :likes] 
-        :rows '[["Bobby" "Laura Palmer"]
-               ["Agent Cooper" "Cherry Pie"]
-               {:likes "Laura Palmer" :name "James"}
-               {:name "Big Ed" :likes "Norma Jennings"}]])
+```clj
+(table 
+  :model [
+    :columns [{:key :name, :text "Name"} :likes] 
+    :rows '[["Bobby" "Laura Palmer"]
+           ["Agent Cooper" "Cherry Pie"]
+           {:likes "Laura Palmer" :name "James"}
+           {:name "Big Ed" :likes "Norma Jennings"}]])
+```
 
 This creates a two-column table with four rows. Note a couple things:
 
@@ -22,41 +24,47 @@ This creates a two-column table with four rows. Note a couple things:
 ## Interrogate a table
 We can grab values out of a table using `(value-at)`. Assume that `t` is bound to the table created above:
 
-    user=> (value-at t 1)
-    {:name "Agent Cooper" :likes "Cherry Pie"}
+```clj
+user=> (value-at t 1)
+{:name "Agent Cooper" :likes "Cherry Pie"}
 
-    user=> (value-at t [0 2])
-    ({:name "Bobby" :likes "Laura Palmer"} {:name "James" :likes "Laura Palmer})
-
+user=> (value-at t [0 2])
+({:name "Bobby" :likes "Laura Palmer"} {:name "James" :likes "Laura Palmer})
+```
 Given a single row index, a single record is returned. Given a sequence of indices, a sequence of records is returned.
 
 ## Changing a table
 We can update the value in one or more table rows using `(update-at!)`:
 
-    user=> (update-at! t 1 {:likes "Cherry Pie and coffee"} 
-                  2 {:name "Doctor Jacoby"})
+```clj
+user=> (update-at! t 1 {:likes "Cherry Pie and coffee"} 
+              2 {:name "Doctor Jacoby"})
 
-    user=> (value-at t [1 2])
-    ({:name "Agent Cooper" :likes "Cherry Pie and coffee"},
-     {:name "Doctor Jacoby" :likes "Laura Palmer})
+user=> (value-at t [1 2])
+({:name "Agent Cooper" :likes "Cherry Pie and coffee"},
+ {:name "Doctor Jacoby" :likes "Laura Palmer})
+```
 
 ## Inserting rows
 Insert a row using `(insert-at!)`
 
-    user=> (row-count t)
-    4
-    user=> (insert-at! t 0 ["Log Lady" "Log"])
-    user=> (row-count t)
-    5
-    user=> (value-at t 0)
-    {:name "Log Lady" :likes "Log"}
+```clj
+user=> (row-count t)
+4
+user=> (insert-at! t 0 ["Log Lady" "Log"])
+user=> (row-count t)
+5
+user=> (value-at t 0)
+{:name "Log Lady" :likes "Log"}
+```
 
 Note that `(insert-at!)` can take an arbitrary number of row/value pairs.
 
 ### Deleting rows
 Delete a row user `(remove-at!)`
 
-    user=> (remove-at! t 0 1 2)
-    user=> (row-count t)
-    1
-
+```clj
+user=> (remove-at! t 0 1 2)
+user=> (row-count t)
+1
+```
