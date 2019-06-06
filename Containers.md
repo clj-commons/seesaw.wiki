@@ -4,27 +4,32 @@ The widgets held by most containers, with the exception of `(border-panel)`, are
 
 A `FlowLayout` with some items:
 
-    (flow-panel
-       :align :left
-       :hgap 20
-       :items ["Label" (action :handler (fn [e] (alert "Hello!")) :name "Button") "Another label"])
-
+```clojure
+(flow-panel
+   :align :left
+   :hgap 20
+   :items ["Label" (action :handler (fn [e] (alert "Hello!")) :name "Button") "Another label"])
+```
 A `GridLayout` with 2 columns and a titled border:
 
-    (grid-panel
-      :border "Properties"
-      :columns 2
-      :items ["Name" (text "Frank")
-              "Address" (text "123 Main St")])
+```clojure
+(grid-panel
+  :border "Properties"
+  :columns 2
+  :items ["Name" (text "Frank")
+          "Address" (text "123 Main St")])
+```
 
 A `BorderLayout` with labels at each position:
 
-    (border-panel :hgap 10 :vgap 10
-       :center "CENTER"
-       :north  "NORTH"
-       :south  "SOUTH"
-       :east   "EAST"
-       :west   "WEST")
+```clojure
+(border-panel :hgap 10 :vgap 10
+   :center "CENTER"
+   :north  "NORTH"
+   :south  "SOUTH"
+   :east   "EAST"
+   :west   "WEST")
+```
 
 There's also `(seesaw.mig/mig-panel)` which uses [MigLayout](http://www.miglayout.com/), `(vertical-panel)`, `(horizontal-panel)`, etc.
 
@@ -35,52 +40,54 @@ Seesaw has rudimentary support for `GridBagLayout` in the `seesaw.core/form-pane
 
 As an example, here's the same form using first `MigLayout` and then `GridBagLayout`. See how much simpler mig is? _Example provided by Rémy Mouëza_.
 
-    ;; MigLayout
-    (mig-panel
-      :constraints ["wrap 2"
-                    "[shrink 0]20px[200, grow, fill]"
-                    "[shrink 0]5px[]"]
-      :items [ ["name:"     ] [(text (or name     ""))]
-               ["category:" ] [(text (or category ""))]
-               ["date:"     ] [(text (or date     ""))]
-               ["comment:"  ] [(text (or comment  ""))]]))
+```clojure
+;; MigLayout
+(mig-panel
+  :constraints ["wrap 2"
+                "[shrink 0]20px[200, grow, fill]"
+                "[shrink 0]5px[]"]
+  :items [ ["name:"     ] [(text (or name     ""))]
+           ["category:" ] [(text (or category ""))]
+           ["date:"     ] [(text (or date     ""))]
+           ["comment:"  ] [(text (or comment  ""))]]))
 
-    ;; GridBagLayout (DON'T DO THIS!)
-    (let [lw 100, tw 200, wh 25]
-      (form-panel
-        :border 10
-        :items   [[(label :text "Name:"
-                          :preferred-size [lw :by wh])
-                    :gridy 0 :gridx 0 ]
-                  [(text :text (or name "")
-                          :preferred-size [tw :by wh])
-                    :gridy 0 :gridx 1
-                    :gridwidth :remainder]
+;; GridBagLayout (DON'T DO THIS!)
+(let [lw 100, tw 200, wh 25]
+  (form-panel
+    :border 10
+    :items   [[(label :text "Name:"
+                      :preferred-size [lw :by wh])
+                :gridy 0 :gridx 0 ]
+              [(text :text (or name "")
+                      :preferred-size [tw :by wh])
+                :gridy 0 :gridx 1
+                :gridwidth :remainder]
 
-                  [(label :text "category:"
-                          :preferred-size [lw :by wh])
-                    :gridy 1 :gridx 0
-                    :gridwidth 1]
-                  [(text :text (or category "")
-                          :preferred-size [tw :by wh])
-                    :gridy 1 :gridx 1
-                    :gridwidth :remainder]
+              [(label :text "category:"
+                      :preferred-size [lw :by wh])
+                :gridy 1 :gridx 0
+                :gridwidth 1]
+              [(text :text (or category "")
+                      :preferred-size [tw :by wh])
+                :gridy 1 :gridx 1
+                :gridwidth :remainder]
 
-                  [(label :text "date:"
-                          :preferred-size [lw :by wh])
-                    :gridy 2 :gridx 0
-                    :gridwidth 1]
-                  [(text :text (or date "")
-                          :preferred-size [tw :by wh])
-                    :gridy 2 :gridx 1
-                    :gridwidth :remainder ]
+              [(label :text "date:"
+                      :preferred-size [lw :by wh])
+                :gridy 2 :gridx 0
+                :gridwidth 1]
+              [(text :text (or date "")
+                      :preferred-size [tw :by wh])
+                :gridy 2 :gridx 1
+                :gridwidth :remainder ]
 
-                  [(label :text "comment:"
-                          :preferred-size [lw :by wh])
-                    :gridy 3 :gridx 0
-                    :gridwidth 1]
-                  [(text  :text (or comment "")
-                          :preferred-size [tw :by wh])
-                    :gridy 3 :gridx 1
-                    :gridwidth :remainder]
-                  ]))
+              [(label :text "comment:"
+                      :preferred-size [lw :by wh])
+                :gridy 3 :gridx 0
+                :gridwidth 1]
+              [(text  :text (or comment "")
+                      :preferred-size [tw :by wh])
+                :gridy 3 :gridx 1
+                :gridwidth :remainder]
+              ]))
+```
