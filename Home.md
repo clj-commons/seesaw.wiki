@@ -2,7 +2,7 @@ I've set up a Google Group for Seesaw discussion and questions: [[https://groups
 
 Also see the API docs here: [[http://daveray.github.com/seesaw/]]
 
-Also, there are a number of blog posts on various Seesaw features here: [[http://blog.darevay.com/category/seesaw/]]
+Also, there are a number of blog posts on various Seesaw features here: [[https://web.archive.org/web/20160323104954/http://blog.darevay.com/category/seesaw/]]
 
 and [[Release Notes]].
 
