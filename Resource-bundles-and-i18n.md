@@ -18,11 +18,13 @@ So, let's say the title of the main frame will be stored in the `frame-title` pr
 
 The French and German locale files would modify title appropriately. Then in `src/my-app/core.clj`:
 
-    (ns my-app.core
-      (:use seesaw.core))
+```clj
+(ns my-app.core
+  (:use seesaw.core))
 
-    (defn -main [& args]
-      (-> (frame :title ::frame-title) pack! show!))
+(defn -main [& args]
+  (-> (frame :title ::frame-title) pack! show!))
+```
 
 That's it! Note that the value of the frame's `:title` option is given as a namespace-qualified keyword. It could also have been written more explicitly as `:my-app.core/frame-title`. Seesaw passes the keyword to **j18n** which uses Java's ResourceBundle support to lookup the keyword in the properties file.
 
@@ -36,14 +38,17 @@ Resource properties can be used in any text options in Seesaw. e.g., `:title`, `
 ## The `:resource` Prefix Option
 Several widgets (buttons, labels, menu items, etc) and actions also support the `:resource` option. It is given as a prefix for a set of properties in the resource bundle to be applied to the target object. For example, create a button like this:
 
-    `(button :resource :my-app.core/my-button)`
+```clj
+(button :resource :my-app.core/my-button)
+```
 
 and the `my-button.text`, `my-button.foreground`, etc properties from `src/my_app/core.properties` (or locale-specific file) will be applied to the button.
 
 ## Changing the Default Locale
 To change the default locale for testing, set the `user.language` system property. With Leiningen, you can do it like this:
 
-    $ export JVM_OPTS=-Duser.language=de
-    $ lein run
-
+```sh
+$ export JVM_OPTS=-Duser.language=de
+$ lein run
+```
 (this sets the locale to German).
