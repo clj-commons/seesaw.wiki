@@ -13,7 +13,8 @@ Add the seesaw dependency to your project.clj (assuming you are using leiningen)
 
 ```
 {:deps {
-        ; Please note that after starting Clojure the interesting namespace is seesaw.core:
+        ; Please note that after starting Clojure the interesting
+        ; namespace is seesaw.core:
         ; (use 'seesaw.core)
         seesaw/seesaw {:mvn/version "1.5.0"}
         }}
