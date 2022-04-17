@@ -13,6 +13,6 @@ Add the seesaw dependency to your project.clj (assuming you are using leiningen)
 
 ```
 {:deps {
-        seesaw/seesaw {:mvn/version "1.4.5"}
+        seesaw/seesaw {:mvn/version "1.5.0"}
         }}
 ```
