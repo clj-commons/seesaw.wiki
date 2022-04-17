@@ -1,3 +1,11 @@
+## 1.5.0 (May 1, 2018)
+
+* Added :selectedItem and :selectedIndex to combobox.
+* Added :suggested-name option to choose-file.
+* Various bugfixes.
+
+NB `project.clj` incorrectly identifies the release as "1.4.6-SNAPSHOT".
+
 ## 1.4.5 (January 5, 2015)
 It's been a while. This release has several bug fixes accumulated over the last year. Thanks to: @MIvanchev, @mpietrzak, @schmee, @gudmunduregill, @violahs, @ypsilon-takai, @ska2342, @marcliberatore, @jes5199.
 
