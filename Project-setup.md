@@ -1,3 +1,5 @@
+# Leiningen
+
 Add the seesaw dependency to your project.clj (assuming you are using leiningen), like this:
 
 ```clj
@@ -5,4 +7,12 @@ Add the seesaw dependency to your project.clj (assuming you are using leiningen)
   :description "Example project"
   :dependencies [[org.clojure/clojure "1.3.0"]
                  [seesaw "X.Y.Z"]])
+```
+
+# deps.edn
+
+```
+{:deps {
+        seesaw/seesaw {:mvn/version "1.5.0"}
+        }}
 ```
