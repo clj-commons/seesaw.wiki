@@ -1,6 +1,6 @@
 I've set up a Google Group for Seesaw discussion and questions: [[https://groups.google.com/group/seesaw-clj]]
 
-Also see the API docs here: [[http://daveray.github.com/seesaw/]]
+Also see the API docs here: [[https://clj-commons.org/seesaw/]]
 
 Also, there are a number of blog posts on various Seesaw features here: [[https://web.archive.org/web/20160323104954/http://blog.darevay.com/category/seesaw/]]
 
